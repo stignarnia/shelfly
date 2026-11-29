@@ -148,4 +148,8 @@
   <string name="textSettingsBackupDevicesDeleteOwnMessage">Synchronisierungsdatei dieses Geräts vom Server löschen?\n\nDaten auf diesem Gerät werden nicht gelöscht. Sie wird bei der nächsten Synchronisierung erneut hochgeladen.</string>
 
   <string name="errorNotificationSettingsUnavailable">Benachrichtigungseinstellungen konnten nicht geöffnet werden.</string>
+  <string name="textSettingsPreviousEpisodesMessage">Wähle, was mit vorherigen ungesehenen Folgen passiert.</string>
+  <string name="textPreviousEpisodesAsk">Immer fragen</string>
+  <string name="textPreviousEpisodesAlways">Immer markieren</string>
+  <string name="textPreviousEpisodesNever">Nie markieren</string>
 </resources>

@@ -1,4 +1,5 @@
 Shelfly 4.0.12
 
-• Naprawiono oznaczanie odcinka jako obejrzanego w Postępach: ponowne dotknięcie odznaczało poprzedni odcinek, a liczba pozostałych odcinków nigdy nie malała. Dotknięte odcinki zostaną naprawione podczas aktualizacji.
+• Naprawiono przycisk w Postępach, który odznaczał poprzedni odcinek i nie aktualizował pozostałych. Dotknięte odcinki zostaną naprawione.
 • W pełni obejrzane sezony zaimportowane z kopii Showly są teraz oznaczone jako obejrzane, więc zakończone seriale znikają z sekcji Oglądane.
+• Oznaczając odcinek jako obejrzany, możesz teraz oznaczyć też wcześniejsze nieobejrzane. Wybierz Zawsze, Nigdy lub Pytaj w Ustawieniach.

@@ -21,11 +21,18 @@ class ProgressMainEpisodesCase
     private val spoilersSettings: SettingsSpoilersRepository,
     private val localDataSource: EpisodesLocalDataSource,
   ) {
+    suspend fun loadUnwatchedPreviousEpisodes(bundle: EpisodeBundle) = episodesManager.loadUnwatchedPreviousEpisodes(bundle)
+
+    /**
+     * Marks [bundle] watched, and with [includePrevious] the unwatched episodes before it too, all under one date.
+     */
     suspend fun setEpisodeWatched(
       bundle: EpisodeBundle,
+      includePrevious: Boolean,
       customDate: ZonedDateTime?,
     ) {
-      episodesManager.setEpisodeWatched(bundle, customDate)
+      val previous = if (includePrevious) episodesManager.loadUnwatchedPreviousEpisodes(bundle) else emptyList()
+      episodesManager.setEpisodesWatched(previous + bundle, customDate)
     }
 
     suspend fun isWatched(

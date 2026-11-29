@@ -139,4 +139,12 @@
   <string name="textNotificationChannelSyncDescription">Notificări de sincronizare și copie de rezervă</string>
   <string name="textShareTitle">Distribuie %1$s</string>
   <string name="textSyncWebDav">Sincronizează</string>
+  <string name="textPreviousEpisodesTitle">Episoade anterioare</string>
+  <plurals name="textPreviousEpisodesDescription">
+    <item quantity="one">%d episod anterior nu este marcat ca vizionat.</item>
+    <item quantity="few">%d episoade anterioare nu sunt marcate ca vizionate.</item>
+    <item quantity="other">%d de episoade anterioare nu sunt marcate ca vizionate.</item>
+  </plurals>
+  <string name="textPreviousEpisodesMarkAll">Marchează-le și pe ele ca vizionate</string>
+  <string name="textPreviousEpisodesOnlyThis">Doar acesta</string>
 </resources>

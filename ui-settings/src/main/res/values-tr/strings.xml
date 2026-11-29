@@ -148,4 +148,8 @@
   <string name="textSettingsBackupDevicesDeleteOwnMessage">Bu cihazın senkronizasyon dosyası sunucudan silinsin mi?\n\nVeriler bu cihazdan silinmez. Bir sonraki senkronizasyonda tekrar yüklenecektir.</string>
 
   <string name="errorNotificationSettingsUnavailable">Bildirim ayarları açılamadı.</string>
+  <string name="textSettingsPreviousEpisodesMessage">İzlenmemiş önceki bölümlere ne olacağını seçin.</string>
+  <string name="textPreviousEpisodesAsk">Her zaman sor</string>
+  <string name="textPreviousEpisodesAlways">Her zaman işaretle</string>
+  <string name="textPreviousEpisodesNever">Asla işaretleme</string>
 </resources>

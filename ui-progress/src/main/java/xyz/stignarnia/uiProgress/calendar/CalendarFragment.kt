@@ -26,8 +26,6 @@ import xyz.stignarnia.uiBase.utilities.extensions.withSpanSizeLookup
 import xyz.stignarnia.uiBase.utilities.viewBinding
 import xyz.stignarnia.uiModel.CalendarMode.PRESENT_FUTURE
 import xyz.stignarnia.uiModel.CalendarMode.RECENTS
-import xyz.stignarnia.uiModel.ProgressDateSelectionType.ALWAYS_ASK
-import xyz.stignarnia.uiModel.ProgressDateSelectionType.NOW
 import xyz.stignarnia.uiProgress.R
 import xyz.stignarnia.uiProgress.calendar.recycler.CalendarAdapter
 import xyz.stignarnia.uiProgress.calendar.recycler.CalendarListItem
@@ -149,12 +147,7 @@ class CalendarFragment :
 
   private fun handleEvent(event: Event<*>) {
     when (event) {
-      is EpisodeCheckActionUiEvent -> {
-        when (event.dateSelectionType) {
-          ALWAYS_ASK -> requireMainFragment().openDateSelectionDialog(event.episode)
-          NOW -> parentViewModel.setWatchedEpisode(event.episode)
-        }
-      }
+      is EpisodeCheckActionUiEvent -> parentViewModel.onEpisodeChecked(event.episode)
     }
   }
 

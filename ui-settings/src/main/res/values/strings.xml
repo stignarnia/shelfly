@@ -183,4 +183,8 @@
 
   <string name="errorNotificationSettingsUnavailable">Couldn\'t open notification settings.</string>
   <string name="textVersionFormat" translatable="false">v%1$s (%2$d)</string>
+  <string name="textSettingsPreviousEpisodesMessage">Select what happens to earlier unwatched episodes.</string>
+  <string name="textPreviousEpisodesAsk">Always ask</string>
+  <string name="textPreviousEpisodesAlways">Always mark</string>
+  <string name="textPreviousEpisodesNever">Never mark</string>
 </resources>

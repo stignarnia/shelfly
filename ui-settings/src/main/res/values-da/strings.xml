@@ -148,4 +148,8 @@
   <string name="textSettingsBackupDevicesDeleteOwnMessage">Slet denne enheds synkroniseringsfil fra serveren?\n\nData slettes ikke fra denne enhed. Den overføres igen ved næste synkronisering.</string>
 
   <string name="errorNotificationSettingsUnavailable">Kunne ikke åbne notifikationsindstillingerne.</string>
+  <string name="textSettingsPreviousEpisodesMessage">Vælg, hvad der sker med tidligere usete afsnit.</string>
+  <string name="textPreviousEpisodesAsk">Spørg altid</string>
+  <string name="textPreviousEpisodesAlways">Markér altid</string>
+  <string name="textPreviousEpisodesNever">Markér aldrig</string>
 </resources>

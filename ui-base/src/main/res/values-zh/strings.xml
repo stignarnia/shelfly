@@ -129,4 +129,10 @@
   <string name="textNotificationChannelSyncDescription">同步和备份通知</string>
   <string name="textShareTitle">分享 %1$s</string>
   <string name="textSyncWebDav">同步</string>
+  <string name="textPreviousEpisodesTitle">之前的剧集</string>
+  <plurals name="textPreviousEpisodesDescription">
+    <item quantity="other">之前有 %d 集未标记为已看。</item>
+  </plurals>
+  <string name="textPreviousEpisodesMarkAll">也将它们标记为已看</string>
+  <string name="textPreviousEpisodesOnlyThis">仅此一集</string>
 </resources>

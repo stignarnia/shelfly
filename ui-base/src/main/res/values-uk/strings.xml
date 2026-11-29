@@ -144,4 +144,13 @@
   <string name="textNotificationChannelSyncDescription">Сповіщення про синхронізацію та резервне копіювання</string>
   <string name="textShareTitle">Поділитися: %1$s</string>
   <string name="textSyncWebDav">Синхронізувати</string>
+  <string name="textPreviousEpisodesTitle">Попередні серії</string>
+  <plurals name="textPreviousEpisodesDescription">
+    <item quantity="one">%d попередня серія не позначена як переглянута.</item>
+    <item quantity="few">%d попередні серії не позначені як переглянуті.</item>
+    <item quantity="many">%d попередніх серій не позначені як переглянуті.</item>
+    <item quantity="other">%d попередньої серії не позначено як переглянуті.</item>
+  </plurals>
+  <string name="textPreviousEpisodesMarkAll">Позначити й їх як переглянуті</string>
+  <string name="textPreviousEpisodesOnlyThis">Лише цю</string>
 </resources>

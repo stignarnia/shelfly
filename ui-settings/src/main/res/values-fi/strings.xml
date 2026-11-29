@@ -148,4 +148,8 @@
   <string name="textSettingsBackupDevicesDeleteOwnMessage">Poistetaanko tämän laitteen synkronointitiedosto palvelimelta?\n\nTietoja ei poisteta tältä laitteelta. Se lähetetään uudelleen seuraavassa synkronoinnissa.</string>
 
   <string name="errorNotificationSettingsUnavailable">Ilmoitusasetuksia ei voitu avata.</string>
+  <string name="textSettingsPreviousEpisodesMessage">Valitse, mitä aiemmille katsomattomille jaksoille tehdään.</string>
+  <string name="textPreviousEpisodesAsk">Kysy aina</string>
+  <string name="textPreviousEpisodesAlways">Merkitse aina</string>
+  <string name="textPreviousEpisodesNever">Älä merkitse koskaan</string>
 </resources>

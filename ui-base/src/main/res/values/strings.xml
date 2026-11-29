@@ -162,4 +162,11 @@
   <string name="textNotificationChannelSyncDescription">Sync and backup notifications</string>
   <string name="textShareTitle">Share %1$s</string>
   <string name="textSyncWebDav">Sync</string>
+  <string name="textPreviousEpisodesTitle">Previous episodes</string>
+  <plurals name="textPreviousEpisodesDescription">
+    <item quantity="one">%d earlier episode is not marked as watched.</item>
+    <item quantity="other">%d earlier episodes are not marked as watched.</item>
+  </plurals>
+  <string name="textPreviousEpisodesMarkAll">Mark them as watched too</string>
+  <string name="textPreviousEpisodesOnlyThis">Only this one</string>
 </resources>

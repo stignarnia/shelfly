@@ -147,4 +147,8 @@
   <string name="textSettingsBackupDevicesDeleteOwnMessage">从服务器删除此设备的同步文件？\n\n不会删除此设备本身的数据。下次同步时将重新上传。</string>
 
   <string name="errorNotificationSettingsUnavailable">无法打开通知设置。</string>
+  <string name="textSettingsPreviousEpisodesMessage">选择如何处理之前未看的剧集。</string>
+  <string name="textPreviousEpisodesAsk">总是询问</string>
+  <string name="textPreviousEpisodesAlways">总是标记</string>
+  <string name="textPreviousEpisodesNever">从不标记</string>
 </resources>

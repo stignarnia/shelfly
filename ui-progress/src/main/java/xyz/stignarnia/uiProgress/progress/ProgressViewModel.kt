@@ -158,10 +158,7 @@ class ProgressViewModel
       viewModelScope.launch {
         val bundle = EpisodeBundle(episode.requireEpisode(), episode.requireSeason(), episode.show)
         eventChannel.send(
-          EpisodeCheckActionUiEvent(
-            episode = bundle,
-            dateSelectionType = settingsRepository.progressDateSelectionType,
-          ),
+          EpisodeCheckActionUiEvent(episode = bundle),
         )
       }
     }

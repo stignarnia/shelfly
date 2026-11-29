@@ -150,4 +150,8 @@
   <string name="textSettingsBackupDevicesDeleteOwnMessage">Usunąć plik synchronizacji tego urządzenia z serwera?\n\nDane nie zostaną usunięte z tego urządzenia. Zostanie on ponownie przesłany przy następnej synchronizacji.</string>
 
   <string name="errorNotificationSettingsUnavailable">Nie można otworzyć ustawień powiadomień.</string>
+  <string name="textSettingsPreviousEpisodesMessage">Wybierz, co dzieje się z wcześniejszymi nieobejrzanymi odcinkami.</string>
+  <string name="textPreviousEpisodesAsk">Zawsze pytaj</string>
+  <string name="textPreviousEpisodesAlways">Zawsze oznaczaj</string>
+  <string name="textPreviousEpisodesNever">Nigdy nie oznaczaj</string>
 </resources>

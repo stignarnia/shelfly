@@ -1,2 +1,3 @@
-• Markieren einer Folge als gesehen im Fortschritt behoben: Erneutes Tippen hob die Markierung der vorherigen Folge auf und die Anzahl verbleibender Folgen sank nie. Betroffene Folgen werden beim Update repariert.
+• Behoben: Der Haken im Fortschritt hob die vorherige Folge auf und aktualisierte die verbleibenden Folgen nicht. Betroffene Folgen werden repariert.
 • Vollständig gesehene, aus einem Showly-Backup importierte Staffeln werden jetzt als gesehen angezeigt, sodass beendete Serien nicht mehr unter Watching stehen.
+• Beim Markieren einer Folge als gesehen werden jetzt auch frühere ungesehene Folgen angeboten. Immer, Nie oder Fragen in den Einstellungen.

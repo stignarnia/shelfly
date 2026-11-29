@@ -1,4 +1,5 @@
 Shelfly 4.0.12
 
-• Korjattu jakson merkitseminen katsotuksi Edistyminen-näkymästä: uusi napautus poisti edellisen jakson merkinnän, eikä jäljellä olevien jaksojen määrä koskaan pienentynyt. Kärsineet jaksot korjataan päivityksen yhteydessä.
+• Korjattu Edistyminen-painike, joka poisti edellisen jakson merkinnän eikä päivittänyt jäljellä olevia. Kärsineet jaksot korjataan.
 • Kokonaan katsotut, Showly-varmuuskopiosta tuodut tuotantokaudet näkyvät nyt katsottuina, joten valmiit sarjat siirtyvät pois Katsottavana-osiosta.
+• Jakson merkitseminen katsotuksi tarjoaa nyt myös aiempien katsomattomien merkitsemistä. Valitse Aina, Ei koskaan tai Kysy asetuksista.

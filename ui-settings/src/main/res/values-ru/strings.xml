@@ -150,4 +150,8 @@
   <string name="textSettingsBackupDevicesDeleteOwnMessage">Удалить файл синхронизации этого устройства с сервера?\n\nДанные с этого устройства удалены не будут. Он будет повторно загружен при следующей синхронизации.</string>
 
   <string name="errorNotificationSettingsUnavailable">Не удалось открыть настройки уведомлений.</string>
+  <string name="textSettingsPreviousEpisodesMessage">Выберите, что делать с предыдущими непросмотренными сериями.</string>
+  <string name="textPreviousEpisodesAsk">Всегда спрашивать</string>
+  <string name="textPreviousEpisodesAlways">Всегда отмечать</string>
+  <string name="textPreviousEpisodesNever">Никогда не отмечать</string>
 </resources>

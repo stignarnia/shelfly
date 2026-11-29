@@ -139,4 +139,12 @@
   <string name="textNotificationChannelSyncDescription">Notifications de synchronisation et de sauvegarde</string>
   <string name="textShareTitle">Partager %1$s</string>
   <string name="textSyncWebDav">Synchroniser</string>
+  <string name="textPreviousEpisodesTitle">Épisodes précédents</string>
+  <plurals name="textPreviousEpisodesDescription">
+    <item quantity="one">%d épisode précédent n\'est pas marqué comme vu.</item>
+    <item quantity="many">%d épisodes précédents ne sont pas marqués comme vus.</item>
+    <item quantity="other">%d épisodes précédents ne sont pas marqués comme vus.</item>
+  </plurals>
+  <string name="textPreviousEpisodesMarkAll">Les marquer aussi comme vus</string>
+  <string name="textPreviousEpisodesOnlyThis">Seulement celui-ci</string>
 </resources>

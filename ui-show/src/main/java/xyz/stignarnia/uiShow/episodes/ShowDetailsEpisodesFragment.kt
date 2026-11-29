@@ -18,6 +18,9 @@ import xyz.stignarnia.uiBase.common.sheets.dateSelection.DateSelectionBottomShee
 import xyz.stignarnia.uiBase.common.sheets.dateSelection.DateSelectionBottomSheet.Companion.REQUEST_DATE_SELECTION
 import xyz.stignarnia.uiBase.common.sheets.dateSelection.DateSelectionBottomSheet.Companion.RESULT_DATE_SELECTION
 import xyz.stignarnia.uiBase.common.sheets.dateSelection.DateSelectionBottomSheet.Result
+import xyz.stignarnia.uiBase.common.sheets.previousEpisodes.PreviousEpisodesBottomSheet
+import xyz.stignarnia.uiBase.common.sheets.previousEpisodes.PreviousEpisodesBottomSheet.Companion.REQUEST_PREVIOUS_EPISODES
+import xyz.stignarnia.uiBase.common.sheets.previousEpisodes.PreviousEpisodesBottomSheet.Companion.RESULT_PREVIOUS_EPISODES
 import xyz.stignarnia.uiBase.common.sheets.ratings.RatingsBottomSheet
 import xyz.stignarnia.uiBase.common.sheets.ratings.RatingsBottomSheet.Options.Operation
 import xyz.stignarnia.uiBase.common.sheets.ratings.RatingsBottomSheet.Options.Type
@@ -41,6 +44,7 @@ import xyz.stignarnia.uiShow.databinding.FragmentShowDetailsEpisodesBinding
 import xyz.stignarnia.uiShow.episodes.ShowDetailsEpisodesEvent.Finish
 import xyz.stignarnia.uiShow.episodes.ShowDetailsEpisodesEvent.OpenEpisodeDateSelection
 import xyz.stignarnia.uiShow.episodes.ShowDetailsEpisodesEvent.OpenEpisodeDetails
+import xyz.stignarnia.uiShow.episodes.ShowDetailsEpisodesEvent.OpenPreviousEpisodesSelection
 import xyz.stignarnia.uiShow.episodes.ShowDetailsEpisodesEvent.OpenRateSeason
 import xyz.stignarnia.uiShow.episodes.ShowDetailsEpisodesEvent.OpenSeasonDateSelection
 import xyz.stignarnia.uiShow.episodes.ShowDetailsEpisodesEvent.RequestWidgetsUpdate
@@ -209,7 +213,8 @@ class ShowDetailsEpisodesFragment :
     when (event) {
       is OpenEpisodeDetails -> openEpisodeDetails(event.bundle, event.isWatched)
       is OpenRateSeason -> openRateSeasonDialog(event.showId, event.season)
-      is OpenEpisodeDateSelection -> openDateSelectionDialog(event.episode)
+      is OpenPreviousEpisodesSelection -> openPreviousEpisodesDialog(event.episode, event.previousCount)
+      is OpenEpisodeDateSelection -> openDateSelectionDialog(event.episode, event.includePrevious)
       is OpenSeasonDateSelection -> openDateSelectionDialog(event.season)
       is RequestWidgetsUpdate -> (requireAppContext() as WidgetsProvider).requestShowsWidgetsUpdate()
       is Finish -> findNavControl()?.popBackStack()
@@ -278,13 +283,30 @@ class ShowDetailsEpisodesFragment :
     navigateToSafe(R.id.actionEpisodesFragmentToRating, bundle)
   }
 
-  private fun openDateSelectionDialog(episode: Episode) {
+  private fun openPreviousEpisodesDialog(
+    episode: Episode,
+    previousCount: Int,
+  ) {
+    setFragmentResultListener(REQUEST_PREVIOUS_EPISODES) { _, bundle ->
+      val result = bundle.requireParcelable<PreviousEpisodesBottomSheet.Result>(RESULT_PREVIOUS_EPISODES)
+      viewModel.onPreviousEpisodesSelected(episode, includePrevious = result == PreviousEpisodesBottomSheet.Result.MarkPrevious)
+    }
+    val options = PreviousEpisodesBottomSheet.createBundle(previousCount)
+    navigateToSafe(R.id.actionEpisodesFragmentToPreviousEpisodes, options)
+  }
+
+  private fun openDateSelectionDialog(
+    episode: Episode,
+    includePrevious: Boolean,
+  ) {
     setFragmentResultListener(REQUEST_DATE_SELECTION) { _, bundle ->
-      when (val result = bundle.requireParcelable<Result>(RESULT_DATE_SELECTION)) {
-        is Result.Now -> viewModel.setEpisodeWatched(episode, true)
-        is Result.CustomDate -> viewModel.setEpisodeWatched(episode, true, result.date)
-        is Result.ReleaseDate -> viewModel.setEpisodeWatched(episode, true, result.date)
-      }
+      val customDate =
+        when (val result = bundle.requireParcelable<Result>(RESULT_DATE_SELECTION)) {
+          is Result.Now -> null
+          is Result.CustomDate -> result.date
+          is Result.ReleaseDate -> result.date
+        }
+      viewModel.setEpisodeWatched(episode, true, customDate, includePrevious)
     }
     val options = DateSelectionBottomSheet.createBundle(episode.firstAired)
     navigateToSafe(R.id.actionEpisodesFragmentToDateSelection, options)

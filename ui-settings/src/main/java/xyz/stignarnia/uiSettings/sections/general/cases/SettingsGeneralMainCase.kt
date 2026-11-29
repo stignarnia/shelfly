@@ -13,6 +13,7 @@ import xyz.stignarnia.uiBase.dates.AppDateFormat
 import xyz.stignarnia.uiBase.notifications.AnnouncementManager
 import xyz.stignarnia.uiModel.ProgressDateSelectionType
 import xyz.stignarnia.uiModel.ProgressNextEpisodeType
+import xyz.stignarnia.uiModel.ProgressPreviousEpisodesType
 import xyz.stignarnia.uiModel.Settings
 import xyz.stignarnia.uiSettings.helpers.AppLanguage
 import xyz.stignarnia.uiSettings.helpers.AppLanguageSwitcher
@@ -116,6 +117,12 @@ class SettingsGeneralMainCase
 
     fun setDateSelectionType(type: ProgressDateSelectionType) {
       settingsRepository.progressDateSelectionType = type
+    }
+
+    fun getPreviousEpisodesType() = settingsRepository.progressPreviousEpisodesType
+
+    fun setPreviousEpisodesType(type: ProgressPreviousEpisodesType) {
+      settingsRepository.progressPreviousEpisodesType = type
     }
 
     fun getProgressUpcomingDays() = settingsRepository.progressUpcomingDays

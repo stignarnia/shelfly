@@ -149,4 +149,8 @@
   <string name="textSettingsBackupDevicesDeleteOwnMessage">Eliminare il file di sincronizzazione di questo dispositivo dal server?\n\nI dati non verranno eliminati da questo dispositivo. Verranno caricati nuovamente alla prossima sincronizzazione.</string>
 
   <string name="errorNotificationSettingsUnavailable">Impossibile aprire le impostazioni delle notifiche.</string>
+  <string name="textSettingsPreviousEpisodesMessage">Seleziona cosa fare con gli episodi precedenti non visti.</string>
+  <string name="textPreviousEpisodesAsk">Chiedi sempre</string>
+  <string name="textPreviousEpisodesAlways">Segna sempre</string>
+  <string name="textPreviousEpisodesNever">Non segnare mai</string>
 </resources>

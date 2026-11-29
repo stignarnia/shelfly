@@ -262,6 +262,11 @@
       app:destination="@id/dateSelectionDialog"
       app:launchSingleTop="true"
     />
+    <action
+      android:id="@+id/actionProgressFragmentToPreviousEpisodes"
+      app:destination="@id/previousEpisodesDialog"
+      app:launchSingleTop="true"
+    />
   </fragment>
 
   <fragment
@@ -418,6 +423,11 @@
     <action
       android:id="@+id/actionEpisodesFragmentToDateSelection"
       app:destination="@id/dateSelectionDialog"
+      app:launchSingleTop="true"
+    />
+    <action
+      android:id="@+id/actionEpisodesFragmentToPreviousEpisodes"
+      app:destination="@id/previousEpisodesDialog"
       app:launchSingleTop="true"
     />
   </fragment>
@@ -1117,6 +1127,12 @@
     android:id="@+id/dateSelectionDialog"
     android:name="xyz.stignarnia.uiBase.common.sheets.dateSelection.DateSelectionBottomSheet"
     android:label="dialogDateSelection"
+  />
+
+  <dialog
+    android:id="@+id/previousEpisodesDialog"
+    android:name="xyz.stignarnia.uiBase.common.sheets.previousEpisodes.PreviousEpisodesBottomSheet"
+    android:label="dialogPreviousEpisodes"
   />
 
 </navigation>

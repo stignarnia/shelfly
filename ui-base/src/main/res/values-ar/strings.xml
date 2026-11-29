@@ -154,4 +154,15 @@
   <string name="textNotificationChannelSyncDescription">إشعارات المزامنة والنسخ الاحتياطي</string>
   <string name="textShareTitle">مشاركة %1$s</string>
   <string name="textSyncWebDav">مزامنة</string>
+  <string name="textPreviousEpisodesTitle">الحلقات السابقة</string>
+  <plurals name="textPreviousEpisodesDescription">
+    <item quantity="zero">%d حلقة سابقة غير محددة كمُشاهدة.</item>
+    <item quantity="one">%d حلقة سابقة غير محددة كمُشاهدة.</item>
+    <item quantity="two">%d حلقتان سابقتان غير محددتين كمُشاهدتين.</item>
+    <item quantity="few">%d حلقات سابقة غير محددة كمُشاهدة.</item>
+    <item quantity="many">%d حلقة سابقة غير محددة كمُشاهدة.</item>
+    <item quantity="other">%d حلقة سابقة غير محددة كمُشاهدة.</item>
+  </plurals>
+  <string name="textPreviousEpisodesMarkAll">حدّدها كمُشاهدة أيضاً</string>
+  <string name="textPreviousEpisodesOnlyThis">هذه فقط</string>
 </resources>

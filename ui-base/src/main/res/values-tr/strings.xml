@@ -134,4 +134,11 @@
   <string name="textNotificationChannelSyncDescription">Senkronizasyon ve yedekleme bildirimleri</string>
   <string name="textShareTitle">Paylaş: %1$s</string>
   <string name="textSyncWebDav">Senkronize et</string>
+  <string name="textPreviousEpisodesTitle">Önceki bölümler</string>
+  <plurals name="textPreviousEpisodesDescription">
+    <item quantity="one">%d önceki bölüm izlendi olarak işaretlenmemiş.</item>
+    <item quantity="other">%d önceki bölüm izlendi olarak işaretlenmemiş.</item>
+  </plurals>
+  <string name="textPreviousEpisodesMarkAll">Onları da izlendi olarak işaretle</string>
+  <string name="textPreviousEpisodesOnlyThis">Yalnızca bu</string>
 </resources>

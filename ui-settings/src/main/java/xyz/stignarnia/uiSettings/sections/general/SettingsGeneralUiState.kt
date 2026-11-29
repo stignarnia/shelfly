@@ -6,6 +6,7 @@ import xyz.stignarnia.uiBase.dates.AppDateFormat
 import xyz.stignarnia.uiBase.utilities.events.Event
 import xyz.stignarnia.uiModel.ProgressDateSelectionType
 import xyz.stignarnia.uiModel.ProgressNextEpisodeType
+import xyz.stignarnia.uiModel.ProgressPreviousEpisodesType
 import xyz.stignarnia.uiModel.Settings
 import xyz.stignarnia.uiSettings.helpers.AppLanguage
 import xyz.stignarnia.uiSettings.helpers.AppTheme
@@ -24,6 +25,7 @@ data class SettingsGeneralUiState(
   val restartApp: Boolean = false,
   val progressNextType: ProgressNextEpisodeType? = null,
   val progressDateSelectionType: ProgressDateSelectionType? = null,
+  val progressPreviousEpisodesType: ProgressPreviousEpisodesType? = null,
   val progressUpcomingDays: Long? = null,
   val tabletColumns: Int = Config.DEFAULT_LISTS_GRID_SPAN,
 )

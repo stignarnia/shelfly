@@ -152,4 +152,8 @@
   <string name="textSettingsBackupDevicesDeleteOwnMessage">هل تريد حذف ملف المزامنة لهذا الجهاز من الخادم؟\n\nلن يتم حذف البيانات من هذا الجهاز. ستتم إعادة رفعه في المزامنة التالية.</string>
 
   <string name="errorNotificationSettingsUnavailable">تعذّر فتح إعدادات الإشعارات.</string>
+  <string name="textSettingsPreviousEpisodesMessage">حدد ما يحدث للحلقات السابقة غير المُشاهدة.</string>
+  <string name="textPreviousEpisodesAsk">اسأل دائماً</string>
+  <string name="textPreviousEpisodesAlways">حدّد دائماً</string>
+  <string name="textPreviousEpisodesNever">لا تحدّد أبداً</string>
 </resources>

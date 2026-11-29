@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import xyz.stignarnia.repository.settings.SettingsRepository
 import xyz.stignarnia.uiBase.events.EventsManager
 import xyz.stignarnia.uiBase.events.ReloadData
 import xyz.stignarnia.uiBase.utilities.events.Event
@@ -18,6 +19,8 @@ import xyz.stignarnia.uiBase.viewmodel.DefaultChannelsDelegate
 import xyz.stignarnia.uiModel.CalendarMode
 import xyz.stignarnia.uiModel.Episode
 import xyz.stignarnia.uiModel.EpisodeBundle
+import xyz.stignarnia.uiModel.ProgressDateSelectionType
+import xyz.stignarnia.uiModel.ProgressPreviousEpisodesType
 import xyz.stignarnia.uiModel.Show
 import xyz.stignarnia.uiProgress.R
 import xyz.stignarnia.uiProgress.main.cases.ProgressMainEpisodesCase
@@ -31,6 +34,7 @@ class ProgressMainViewModel
   constructor(
     private val episodesCase: ProgressMainEpisodesCase,
     private val eventsManager: EventsManager,
+    private val settingsRepository: SettingsRepository,
   ) : ViewModel(),
     ChannelsDelegate by DefaultChannelsDelegate() {
     private val timestampState = MutableStateFlow<Long?>(null)
@@ -82,8 +86,55 @@ class ProgressMainViewModel
       calendarModeState.value = calendarMode
     }
 
+    /**
+     * Starts marking [bundle] watched from the Progress or Calendar tab.
+     *
+     * The previous-episodes question comes first and the date second, so the date picked applies to every episode marked.
+     * Each step is skipped when its setting answers it already.
+     */
+    fun onEpisodeChecked(bundle: EpisodeBundle) {
+      viewModelScope.launch {
+        if (!bundle.episode.hasAired(bundle.season)) {
+          messageChannel.send(MessageEvent.Info(R.string.errorEpisodeNotAired))
+          return@launch
+        }
+        val previousCount = episodesCase.loadUnwatchedPreviousEpisodes(bundle).size
+        when {
+          previousCount == 0 -> {
+            continueWithDate(bundle, includePrevious = false)
+          }
+
+          else -> {
+            when (settingsRepository.progressPreviousEpisodesType) {
+              ProgressPreviousEpisodesType.ALWAYS_ASK -> eventChannel.send(OpenPreviousEpisodesSelection(bundle, previousCount))
+              ProgressPreviousEpisodesType.ALWAYS -> continueWithDate(bundle, includePrevious = true)
+              ProgressPreviousEpisodesType.NEVER -> continueWithDate(bundle, includePrevious = false)
+            }
+          }
+        }
+      }
+    }
+
+    fun onPreviousEpisodesSelected(
+      bundle: EpisodeBundle,
+      includePrevious: Boolean,
+    ) {
+      viewModelScope.launch { continueWithDate(bundle, includePrevious) }
+    }
+
+    private suspend fun continueWithDate(
+      bundle: EpisodeBundle,
+      includePrevious: Boolean,
+    ) {
+      when (settingsRepository.progressDateSelectionType) {
+        ProgressDateSelectionType.ALWAYS_ASK -> eventChannel.send(OpenDateSelection(bundle, includePrevious))
+        ProgressDateSelectionType.NOW -> setWatchedEpisode(bundle, includePrevious)
+      }
+    }
+
     fun setWatchedEpisode(
       bundle: EpisodeBundle,
+      includePrevious: Boolean,
       customDate: ZonedDateTime? = null,
     ) {
       viewModelScope.launch {
@@ -91,7 +142,7 @@ class ProgressMainViewModel
           messageChannel.send(MessageEvent.Info(R.string.errorEpisodeNotAired))
           return@launch
         }
-        episodesCase.setEpisodeWatched(bundle, customDate)
+        episodesCase.setEpisodeWatched(bundle, includePrevious, customDate)
         timestampState.value = System.currentTimeMillis()
         scrollState.value = Event(false)
       }

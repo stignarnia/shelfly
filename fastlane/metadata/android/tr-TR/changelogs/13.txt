@@ -1,2 +1,3 @@
-• İlerleme ekranından bölümü izlendi olarak işaretleme düzeltildi: tekrar dokunmak önceki bölümün işaretini kaldırıyordu ve kalan bölüm sayısı hiç azalmıyordu. Etkilenen bölümler güncellemeyle onarılır.
+• İlerleme'deki işaret düğmesinin önceki bölümün işaretini kaldırması ve kalanları güncellememesi düzeltildi. Etkilenen bölümler onarılır.
 • Showly yedeğinden içe aktarılan, tamamen izlenmiş sezonlar artık izlendi olarak görünüyor; biten diziler İzlemeye Devam Edilen bölümünden çıkıyor.
+• Bir bölümü izlendi olarak işaretlerken artık önceki izlenmemiş bölümler de işaretlenebiliyor. Ayarlar'da Her zaman, Asla veya Sor seçin.

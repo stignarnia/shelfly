@@ -134,4 +134,11 @@
   <string name="textNotificationChannelSyncDescription">Synkronoinnin ja varmuuskopioinnin ilmoitukset</string>
   <string name="textShareTitle">Jaa %1$s</string>
   <string name="textSyncWebDav">Synkronoi</string>
+  <string name="textPreviousEpisodesTitle">Aiemmat jaksot</string>
+  <plurals name="textPreviousEpisodesDescription">
+    <item quantity="one">%d aiempi jakso ei ole merkitty katsotuksi.</item>
+    <item quantity="other">%d aiempaa jaksoa ei ole merkitty katsotuiksi.</item>
+  </plurals>
+  <string name="textPreviousEpisodesMarkAll">Merkitse nekin katsotuiksi</string>
+  <string name="textPreviousEpisodesOnlyThis">Vain tämä</string>
 </resources>

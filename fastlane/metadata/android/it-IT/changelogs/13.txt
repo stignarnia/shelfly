@@ -1,2 +1,3 @@
-• Corretto il segna come visto dai Progressi: un nuovo tocco toglieva il visto all'episodio precedente e il contatore degli episodi mancanti non scendeva mai. Gli episodi interessati vengono riparati con l'aggiornamento.
+• Corretto il tasto visto dei Progressi che toglieva il visto all'episodio precedente e non aggiornava i mancanti. Gli episodi interessati vengono riparati.
 • Le stagioni viste per intero importate da un backup di Showly ora risultano viste, e le serie finite escono da Visione in corso.
+• Segnando un episodio come visto ora puoi segnare anche i precedenti non visti. Scegli Sempre, Mai o Chiedi nelle Impostazioni.

@@ -23,6 +23,7 @@ import xyz.stignarnia.uiModel.ProgressDateSelectionType.NOW
 import xyz.stignarnia.uiModel.ProgressNextEpisodeType
 import xyz.stignarnia.uiModel.ProgressNextEpisodeType.LAST_WATCHED
 import xyz.stignarnia.uiModel.ProgressNextEpisodeType.OLDEST
+import xyz.stignarnia.uiModel.ProgressPreviousEpisodesType
 import xyz.stignarnia.uiModel.Settings
 import xyz.stignarnia.uiSettings.R
 import xyz.stignarnia.uiSettings.databinding.FragmentSettingsGeneralBinding
@@ -85,6 +86,7 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
         renderCountry(country)
         renderProgressType(progressNextType)
         renderDateSelection(progressDateSelectionType)
+        renderPreviousEpisodes(progressPreviousEpisodesType)
         renderProgressUpcoming(progressUpcomingDays)
         renderDateFormat(dateFormat, language)
         renderTabletColumns(tabletColumns)
@@ -186,6 +188,21 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
     }
   }
 
+  private fun renderPreviousEpisodes(type: ProgressPreviousEpisodesType?) {
+    if (type == null) return
+    with(binding) {
+      settingsPreviousEpisodesValue.text = getString(previousEpisodesLabel(type))
+      settingsPreviousEpisodes.onClick { showPreviousEpisodesTypeDialog(type) }
+    }
+  }
+
+  private fun previousEpisodesLabel(type: ProgressPreviousEpisodesType) =
+    when (type) {
+      ProgressPreviousEpisodesType.ALWAYS_ASK -> R.string.textPreviousEpisodesAsk
+      ProgressPreviousEpisodesType.ALWAYS -> R.string.textPreviousEpisodesAlways
+      ProgressPreviousEpisodesType.NEVER -> R.string.textPreviousEpisodesNever
+    }
+
   private fun renderDateFormat(
     format: AppDateFormat?,
     language: AppLanguage,
@@ -259,6 +276,11 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
       )
     }) {
       if (it != type) viewModel.setDateSelectionType(it)
+    }
+
+  private fun showPreviousEpisodesTypeDialog(type: ProgressPreviousEpisodesType) =
+    showSingleChoiceModal(ProgressPreviousEpisodesType.entries, type, { getString(previousEpisodesLabel(it)) }) {
+      if (it != type) viewModel.setPreviousEpisodesType(it)
     }
 
   private fun showDateFormatDialog(

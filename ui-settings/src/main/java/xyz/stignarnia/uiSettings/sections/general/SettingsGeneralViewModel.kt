@@ -19,6 +19,7 @@ import xyz.stignarnia.uiBase.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import xyz.stignarnia.uiBase.utilities.extensions.combine
 import xyz.stignarnia.uiModel.ProgressDateSelectionType
 import xyz.stignarnia.uiModel.ProgressNextEpisodeType
+import xyz.stignarnia.uiModel.ProgressPreviousEpisodesType
 import xyz.stignarnia.uiModel.Settings
 import xyz.stignarnia.uiSettings.helpers.AppLanguage
 import xyz.stignarnia.uiSettings.helpers.AppTheme
@@ -45,6 +46,7 @@ class SettingsGeneralViewModel
     private val restartAppState = MutableStateFlow(false)
     private val progressTypeState = MutableStateFlow<ProgressNextEpisodeType?>(null)
     private val progressDateSelectionState = MutableStateFlow<ProgressDateSelectionType?>(null)
+    private val progressPreviousEpisodesState = MutableStateFlow<ProgressPreviousEpisodesType?>(null)
     private val progressUpcomingDaysState = MutableStateFlow<Long?>(null)
     private val tabletsColumnsState = MutableStateFlow(Config.DEFAULT_LISTS_GRID_SPAN)
 
@@ -65,6 +67,7 @@ class SettingsGeneralViewModel
       streamingsEnabledState.value = mainCase.isStreamingsEnabled()
       progressTypeState.value = mainCase.getProgressType()
       progressDateSelectionState.value = mainCase.getDateSelectionType()
+      progressPreviousEpisodesState.value = mainCase.getPreviousEpisodesType()
       progressUpcomingDaysState.value = mainCase.getProgressUpcomingDays()
       tabletsColumnsState.value = mainCase.getTabletsColumns()
       restartAppState.value = restartApp
@@ -161,6 +164,13 @@ class SettingsGeneralViewModel
       }
     }
 
+    fun setPreviousEpisodesType(type: ProgressPreviousEpisodesType) {
+      viewModelScope.launch {
+        mainCase.setPreviousEpisodesType(type)
+        refreshSettings()
+      }
+    }
+
     fun setProgressUpcomingDays(days: Long) {
       viewModelScope.launch {
         mainCase.setProgressUpcomingDays(days)
@@ -194,7 +204,8 @@ class SettingsGeneralViewModel
         progressDateSelectionState,
         amoledState,
         recreateActivityState,
-      ) { s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14 ->
+        progressPreviousEpisodesState,
+      ) { s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15 ->
         SettingsGeneralUiState(
           settings = s1,
           theme = s2,
@@ -210,6 +221,7 @@ class SettingsGeneralViewModel
           progressDateSelectionType = s12,
           amoled = s13,
           recreateActivity = s14,
+          progressPreviousEpisodesType = s15,
         )
       }.stateIn(
         scope = viewModelScope,

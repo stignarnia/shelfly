@@ -25,6 +25,7 @@ import xyz.stignarnia.uiModel.Episode
 import xyz.stignarnia.uiModel.EpisodeBundle
 import xyz.stignarnia.uiModel.IdTmdb
 import xyz.stignarnia.uiModel.ProgressDateSelectionType.ALWAYS_ASK
+import xyz.stignarnia.uiModel.ProgressPreviousEpisodesType
 import xyz.stignarnia.uiModel.Show
 import xyz.stignarnia.uiModel.Translation
 import xyz.stignarnia.uiNavigation.java.NavigationArgs.ARG_OPTIONS
@@ -179,13 +180,49 @@ class ShowDetailsEpisodesViewModel
         setEpisodeWatched(episode, false)
         return
       }
-      if (settingsRepository.progressDateSelectionType == ALWAYS_ASK) {
-        viewModelScope.launch {
-          val event = ShowDetailsEpisodesEvent.OpenEpisodeDateSelection(episode)
-          eventChannel.send(event)
+      // The previous-episodes question comes first and the date second, so the date picked applies to every episode marked.
+      viewModelScope.launch {
+        val season = seasonState.value?.season ?: return@launch
+        val previousCount = episodeWatchedCase.loadUnwatchedPreviousEpisodes(EpisodeBundle(episode, season, show)).size
+        when {
+          previousCount == 0 -> {
+            continueWithDate(episode, includePrevious = false)
+          }
+
+          else -> {
+            when (settingsRepository.progressPreviousEpisodesType) {
+              ProgressPreviousEpisodesType.ALWAYS_ASK -> {
+                eventChannel.send(ShowDetailsEpisodesEvent.OpenPreviousEpisodesSelection(episode, previousCount))
+              }
+
+              ProgressPreviousEpisodesType.ALWAYS -> {
+                continueWithDate(episode, includePrevious = true)
+              }
+
+              ProgressPreviousEpisodesType.NEVER -> {
+                continueWithDate(episode, includePrevious = false)
+              }
+            }
+          }
         }
+      }
+    }
+
+    fun onPreviousEpisodesSelected(
+      episode: Episode,
+      includePrevious: Boolean,
+    ) {
+      viewModelScope.launch { continueWithDate(episode, includePrevious) }
+    }
+
+    private suspend fun continueWithDate(
+      episode: Episode,
+      includePrevious: Boolean,
+    ) {
+      if (settingsRepository.progressDateSelectionType == ALWAYS_ASK) {
+        eventChannel.send(ShowDetailsEpisodesEvent.OpenEpisodeDateSelection(episode, includePrevious))
       } else {
-        setEpisodeWatched(episode, true)
+        setEpisodeWatched(episode, true, includePrevious = includePrevious)
       }
     }
 
@@ -193,11 +230,12 @@ class ShowDetailsEpisodesViewModel
       episode: Episode,
       isChecked: Boolean,
       customDate: ZonedDateTime? = null,
+      includePrevious: Boolean = false,
     ) {
       viewModelScope.launch {
         seasonState.value?.let {
           val bundle = EpisodeBundle(episode, it.season, show)
-          val result = episodeWatchedCase.setEpisodeWatched(bundle, isChecked, customDate)
+          val result = episodeWatchedCase.setEpisodeWatched(bundle, isChecked, customDate, includePrevious)
           refreshWatchedEpisodes()
           announcementsCase.refreshAnnouncements(show.ids.tmdb)
         }

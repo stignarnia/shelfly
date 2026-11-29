@@ -41,8 +41,6 @@ import xyz.stignarnia.uiBase.utilities.extensions.updatePaddingAndAnchorTop
 import xyz.stignarnia.uiBase.utilities.extensions.visibleIf
 import xyz.stignarnia.uiBase.utilities.extensions.withSpanSizeLookup
 import xyz.stignarnia.uiBase.utilities.viewBinding
-import xyz.stignarnia.uiModel.ProgressDateSelectionType.ALWAYS_ASK
-import xyz.stignarnia.uiModel.ProgressDateSelectionType.NOW
 import xyz.stignarnia.uiModel.SortOrder
 import xyz.stignarnia.uiModel.SortOrder.EPISODES_LEFT
 import xyz.stignarnia.uiModel.SortOrder.NAME
@@ -289,10 +287,7 @@ class ProgressFragment :
   private fun handleEvent(event: Event<*>) {
     when (event) {
       is EpisodeCheckActionUiEvent -> {
-        when (event.dateSelectionType) {
-          ALWAYS_ASK -> requireMainFragment().openDateSelectionDialog(event.episode)
-          NOW -> parentViewModel.setWatchedEpisode(event.episode)
-        }
+        parentViewModel.onEpisodeChecked(event.episode)
       }
 
       is RequestWidgetsUpdate -> {

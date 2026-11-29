@@ -1,4 +1,5 @@
 Shelfly 4.0.12
 
-• Correction du marquage d'un épisode comme vu depuis Progression : un nouvel appui démarquait l'épisode précédent et le nombre d'épisodes restants ne diminuait jamais. Les épisodes concernés sont réparés lors de la mise à jour.
+• Correction du bouton de Progression qui démarquait l'épisode précédent sans mettre à jour les restants. Les épisodes concernés sont réparés.
 • Les saisons entièrement vues importées d'une sauvegarde Showly s'affichent désormais comme vues, et les séries terminées quittent En cours de lecture.
+• Marquer un épisode comme vu propose désormais de marquer aussi les précédents non vus. Toujours, Jamais ou Demander dans les Paramètres.

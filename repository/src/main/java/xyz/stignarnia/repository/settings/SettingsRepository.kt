@@ -19,6 +19,7 @@ import xyz.stignarnia.uiModel.ProgressDateSelectionType
 import xyz.stignarnia.uiModel.ProgressDateSelectionType.ALWAYS_ASK
 import xyz.stignarnia.uiModel.ProgressNextEpisodeType
 import xyz.stignarnia.uiModel.ProgressNextEpisodeType.LAST_WATCHED
+import xyz.stignarnia.uiModel.ProgressPreviousEpisodesType
 import xyz.stignarnia.uiModel.ProgressType
 import xyz.stignarnia.uiModel.Settings
 import javax.inject.Inject
@@ -58,6 +59,7 @@ class SettingsRepository
       private const val PROGRESS_ON_HOLD_COLLAPSED = "PROGRESS_ON_HOLD_COLLAPSED"
       private const val PROGRESS_NEXT_EPISODE_TYPE = "PROGRESS_NEXT_EPISODE_TYPE"
       private const val PROGRESS_DATE_SELECTION_TYPE = "PROGRESS_DATE_SELECTION_TYPE"
+      private const val PROGRESS_PREVIOUS_EPISODES_TYPE = "PROGRESS_PREVIOUS_EPISODES_TYPE"
     }
 
     suspend fun isInitialized() =
@@ -118,6 +120,13 @@ class SettingsRepository
       PROGRESS_DATE_SELECTION_TYPE,
       ALWAYS_ASK,
       ProgressDateSelectionType::class.java,
+    )
+
+    var progressPreviousEpisodesType by EnumPreference(
+      preferences,
+      PROGRESS_PREVIOUS_EPISODES_TYPE,
+      ProgressPreviousEpisodesType.ALWAYS_ASK,
+      ProgressPreviousEpisodesType::class.java,
     )
 
     var mode: Mode

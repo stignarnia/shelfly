@@ -21,8 +21,14 @@ sealed class ShowDetailsEpisodesEvent<T>(
     val season: Season,
   ) : ShowDetailsEpisodesEvent<Season>(season)
 
+  data class OpenPreviousEpisodesSelection(
+    val episode: Episode,
+    val previousCount: Int,
+  ) : ShowDetailsEpisodesEvent<Episode>(episode)
+
   data class OpenEpisodeDateSelection(
     val episode: Episode,
+    val includePrevious: Boolean,
   ) : ShowDetailsEpisodesEvent<Episode>(episode)
 
   data class OpenSeasonDateSelection(

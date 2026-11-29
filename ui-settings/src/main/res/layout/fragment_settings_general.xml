@@ -423,7 +423,7 @@
     android:id="@+id/settingsDateSelection"
     style="@style/Settings.ItemLayout"
     app:layout_constrainedWidth="true"
-    app:layout_constraintBottom_toTopOf="@+id/settingsProgressNext"
+    app:layout_constraintBottom_toTopOf="@+id/settingsPreviousEpisodes"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintTop_toBottomOf="@id/settingsSeparator1"
@@ -469,13 +469,62 @@
   </androidx.constraintlayout.widget.ConstraintLayout>
 
   <androidx.constraintlayout.widget.ConstraintLayout
+    android:id="@+id/settingsPreviousEpisodes"
+    style="@style/Settings.ItemLayout"
+    app:layout_constrainedWidth="true"
+    app:layout_constraintBottom_toTopOf="@+id/settingsProgressNext"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/settingsDateSelection"
+  >
+
+    <TextView
+      android:id="@+id/settingsPreviousEpisodesTitle"
+      style="@style/Settings.Title"
+      android:text="@string/textPreviousEpisodesTitle"
+      app:layout_constraintBottom_toTopOf="@id/settingsPreviousEpisodesDescription"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
+      app:layout_constraintVertical_chainStyle="packed"
+    />
+
+    <TextView
+      android:id="@+id/settingsPreviousEpisodesDescription"
+      style="@style/Settings.Summary"
+      android:layout_width="wrap_content"
+      android:layout_marginEnd="@dimen/spaceSmall"
+      android:text="@string/textSettingsPreviousEpisodesMessage"
+      app:layout_constrainedWidth="true"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintEnd_toStartOf="@id/settingsPreviousEpisodesValue"
+      app:layout_constraintHorizontal_bias="0"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toBottomOf="@id/settingsPreviousEpisodesTitle"
+    />
+
+    <TextView
+      android:id="@+id/settingsPreviousEpisodesValue"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:gravity="end"
+      android:maxLines="2"
+      android:text="@string/textPreviousEpisodesAsk"
+      android:textColor="?attr/colorAccentText"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
+    />
+
+  </androidx.constraintlayout.widget.ConstraintLayout>
+
+  <androidx.constraintlayout.widget.ConstraintLayout
     android:id="@+id/settingsProgressNext"
     style="@style/Settings.ItemLayout"
     app:layout_constrainedWidth="true"
     app:layout_constraintBottom_toTopOf="@+id/settingsUpcomingSection"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@id/settingsDateSelection"
+    app:layout_constraintTop_toBottomOf="@id/settingsPreviousEpisodes"
   >
 
     <TextView

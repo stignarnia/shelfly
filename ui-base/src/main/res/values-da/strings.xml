@@ -134,4 +134,11 @@
   <string name="textNotificationChannelSyncDescription">Notifikationer om synkronisering og sikkerhedskopi</string>
   <string name="textShareTitle">Del %1$s</string>
   <string name="textSyncWebDav">Synkroniser</string>
+  <string name="textPreviousEpisodesTitle">Tidligere afsnit</string>
+  <plurals name="textPreviousEpisodesDescription">
+    <item quantity="one">%d tidligere afsnit er ikke markeret som set.</item>
+    <item quantity="other">%d tidligere afsnit er ikke markeret som set.</item>
+  </plurals>
+  <string name="textPreviousEpisodesMarkAll">Markér dem også som set</string>
+  <string name="textPreviousEpisodesOnlyThis">Kun dette</string>
 </resources>

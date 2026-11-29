@@ -149,4 +149,8 @@
   <string name="textSettingsBackupDevicesDeleteOwnMessage">Ștergeți fișierul de sincronizare al acestui dispozitiv de pe server?\n\nDatele nu sunt șterse de pe acest dispozitiv. Acesta va fi reîncărcat la următoarea sincronizare.</string>
 
   <string name="errorNotificationSettingsUnavailable">Nu s-au putut deschide setările de notificări.</string>
+  <string name="textSettingsPreviousEpisodesMessage">Selectează ce se întâmplă cu episoadele anterioare nevizionate.</string>
+  <string name="textPreviousEpisodesAsk">Întreabă întotdeauna</string>
+  <string name="textPreviousEpisodesAlways">Marchează întotdeauna</string>
+  <string name="textPreviousEpisodesNever">Nu marca niciodată</string>
 </resources>

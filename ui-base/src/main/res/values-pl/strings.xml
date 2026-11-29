@@ -144,4 +144,13 @@
   <string name="textNotificationChannelSyncDescription">Powiadomienia o synchronizacji i kopii zapasowej</string>
   <string name="textShareTitle">Udostępnij %1$s</string>
   <string name="textSyncWebDav">Synchronizuj</string>
+  <string name="textPreviousEpisodesTitle">Poprzednie odcinki</string>
+  <plurals name="textPreviousEpisodesDescription">
+    <item quantity="one">%d wcześniejszy odcinek nie jest oznaczony jako obejrzany.</item>
+    <item quantity="few">%d wcześniejsze odcinki nie są oznaczone jako obejrzane.</item>
+    <item quantity="many">%d wcześniejszych odcinków nie jest oznaczonych jako obejrzane.</item>
+    <item quantity="other">%d wcześniejszego odcinka nie oznaczono jako obejrzanego.</item>
+  </plurals>
+  <string name="textPreviousEpisodesMarkAll">Oznacz je też jako obejrzane</string>
+  <string name="textPreviousEpisodesOnlyThis">Tylko ten</string>
 </resources>

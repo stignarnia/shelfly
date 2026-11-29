@@ -137,6 +137,33 @@ class EpisodesManager
       }
     }
 
+    /**
+     * The unwatched episodes before [episodeBundle], read from the show's seasons and episodes in the database.
+     */
+    suspend fun loadUnwatchedPreviousEpisodes(episodeBundle: EpisodeBundle): List<EpisodeBundle> {
+      val showId = episodeBundle.show.tmdbId
+      val episodesDb = episodesLocalSource.getAllByShowId(showId)
+      val seasons =
+        seasonsLocalSource.getAllByShowId(showId).map { seasonDb ->
+          mappers.season.fromDatabase(seasonDb, episodesDb.filter { it.idSeason == seasonDb.idTmdb })
+        }
+      val watchedIds = episodesDb.filter { it.isWatched }.map { it.idTmdb }
+      return findUnwatchedPreviousEpisodes(episodeBundle, seasons, watchedIds)
+    }
+
+    /**
+     * Marks several episodes watched in one transaction, all with the same date.
+     */
+    suspend fun setEpisodesWatched(
+      episodeBundles: List<EpisodeBundle>,
+      customDate: ZonedDateTime?,
+    ) {
+      if (episodeBundles.isEmpty()) return
+      transactions.withTransaction {
+        episodeBundles.forEach { setEpisodeWatched(it, customDate) }
+      }
+    }
+
     suspend fun setEpisodeUnwatched(episodeBundle: EpisodeBundle) {
       transactions.withTransaction {
         val (episode, season, show) = episodeBundle

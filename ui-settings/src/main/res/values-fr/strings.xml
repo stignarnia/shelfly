@@ -149,4 +149,8 @@
   <string name="textSettingsBackupDevicesDeleteOwnMessage">Supprimer le fichier de synchronisation de cet appareil du serveur ?\n\nLes données ne sont pas supprimées de cet appareil. Il sera téléversé à nouveau lors de la prochaine synchronisation.</string>
 
   <string name="errorNotificationSettingsUnavailable">Impossible d\'ouvrir les paramètres de notification.</string>
+  <string name="textSettingsPreviousEpisodesMessage">Sélectionnez ce qui arrive aux épisodes précédents non vus.</string>
+  <string name="textPreviousEpisodesAsk">Toujours demander</string>
+  <string name="textPreviousEpisodesAlways">Toujours marquer</string>
+  <string name="textPreviousEpisodesNever">Ne jamais marquer</string>
 </resources>

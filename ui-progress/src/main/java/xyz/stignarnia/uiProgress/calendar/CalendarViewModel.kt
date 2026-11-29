@@ -94,10 +94,7 @@ class CalendarViewModel
       viewModelScope.launch {
         val bundle = EpisodeBundle(episode.episode, episode.season, episode.show)
         eventChannel.send(
-          EpisodeCheckActionUiEvent(
-            episode = bundle,
-            dateSelectionType = settingsRepository.progressDateSelectionType,
-          ),
+          EpisodeCheckActionUiEvent(episode = bundle),
         )
       }
     }

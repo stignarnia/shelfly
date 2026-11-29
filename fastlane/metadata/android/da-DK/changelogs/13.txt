@@ -1,2 +1,3 @@
-• Rettet markering af et afsnit som set fra Fremskridt: et nyt tryk fjernede markeringen af det forrige afsnit, og antallet af resterende afsnit faldt aldrig. Berørte afsnit repareres ved opdateringen.
+• Rettet: tjek-knappen i Fremskridt fjernede markeringen af forrige afsnit og opdaterede ikke resterende afsnit. Berørte afsnit repareres.
 • Fuldt sete sæsoner importeret fra en Showly-sikkerhedskopi vises nu som sete, så færdige serier flytter ud af Ser.
+• Når du markerer et afsnit som set, tilbydes det nu også at markere tidligere usete afsnit. Vælg Altid, Aldrig eller Spørg i Indstillinger.

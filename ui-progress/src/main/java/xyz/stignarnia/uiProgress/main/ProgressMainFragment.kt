@@ -24,6 +24,9 @@ import xyz.stignarnia.uiBase.common.sheets.dateSelection.DateSelectionBottomShee
 import xyz.stignarnia.uiBase.common.sheets.dateSelection.DateSelectionBottomSheet.Companion.REQUEST_DATE_SELECTION
 import xyz.stignarnia.uiBase.common.sheets.dateSelection.DateSelectionBottomSheet.Companion.RESULT_DATE_SELECTION
 import xyz.stignarnia.uiBase.common.sheets.dateSelection.DateSelectionBottomSheet.Result
+import xyz.stignarnia.uiBase.common.sheets.previousEpisodes.PreviousEpisodesBottomSheet
+import xyz.stignarnia.uiBase.common.sheets.previousEpisodes.PreviousEpisodesBottomSheet.Companion.REQUEST_PREVIOUS_EPISODES
+import xyz.stignarnia.uiBase.common.sheets.previousEpisodes.PreviousEpisodesBottomSheet.Companion.RESULT_PREVIOUS_EPISODES
 import xyz.stignarnia.uiBase.utilities.events.Event
 import xyz.stignarnia.uiBase.utilities.extensions.add
 import xyz.stignarnia.uiBase.utilities.extensions.dimenToPx
@@ -55,7 +58,6 @@ import xyz.stignarnia.uiNavigation.java.NavigationArgs.REQUEST_ITEM_MENU
 import xyz.stignarnia.uiProgress.R
 import xyz.stignarnia.uiProgress.databinding.FragmentProgressMainBinding
 import xyz.stignarnia.uiProgress.main.adapters.ProgressMainAdapter
-import java.time.ZonedDateTime
 
 @AndroidEntryPoint
 class ProgressMainFragment :
@@ -287,17 +289,30 @@ class ProgressMainFragment :
     viewModel.onEpisodeDetails(show, episode)
   }
 
-  fun openDateSelectionDialog(episodeBundle: EpisodeBundle) {
-    fun openRateDialogIfNeeded(customDate: ZonedDateTime? = null) {
-      viewModel.setWatchedEpisode(episodeBundle, customDate)
+  private fun openPreviousEpisodesDialog(
+    episodeBundle: EpisodeBundle,
+    previousCount: Int,
+  ) {
+    setFragmentResultListener(REQUEST_PREVIOUS_EPISODES) { _, bundle ->
+      val result = bundle.requireParcelable<PreviousEpisodesBottomSheet.Result>(RESULT_PREVIOUS_EPISODES)
+      viewModel.onPreviousEpisodesSelected(episodeBundle, includePrevious = result == PreviousEpisodesBottomSheet.Result.MarkPrevious)
     }
+    val options = PreviousEpisodesBottomSheet.createBundle(previousCount)
+    navigateToSafe(R.id.actionProgressFragmentToPreviousEpisodes, options)
+  }
 
+  private fun openDateSelectionDialog(
+    episodeBundle: EpisodeBundle,
+    includePrevious: Boolean,
+  ) {
     setFragmentResultListener(REQUEST_DATE_SELECTION) { _, bundle ->
-      when (val result = bundle.requireParcelable<Result>(RESULT_DATE_SELECTION)) {
-        is Result.Now -> openRateDialogIfNeeded()
-        is Result.CustomDate -> openRateDialogIfNeeded(result.date)
-        is Result.ReleaseDate -> openRateDialogIfNeeded(result.date)
-      }
+      val customDate =
+        when (val result = bundle.requireParcelable<Result>(RESULT_DATE_SELECTION)) {
+          is Result.Now -> null
+          is Result.CustomDate -> result.date
+          is Result.ReleaseDate -> result.date
+        }
+      viewModel.setWatchedEpisode(episodeBundle, includePrevious, customDate)
     }
     val options = DateSelectionBottomSheet.createBundle(episodeBundle.episode.firstAired)
     navigateToSafe(R.id.actionProgressFragmentToDateSelection, options)
@@ -406,6 +421,14 @@ class ProgressMainFragment :
             showTabs = true,
           )
         navigateToSafe(R.id.actionProgressFragmentToEpisodeDetails, bundle)
+      }
+
+      is OpenPreviousEpisodesSelection -> {
+        openPreviousEpisodesDialog(event.episode, event.previousCount)
+      }
+
+      is OpenDateSelection -> {
+        openDateSelectionDialog(event.episode, event.includePrevious)
       }
     }
   }

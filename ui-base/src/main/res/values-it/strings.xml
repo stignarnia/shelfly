@@ -139,4 +139,12 @@
   <string name="textNotificationChannelSyncDescription">Notifiche di sincronizzazione e backup</string>
   <string name="textShareTitle">Condividi %1$s</string>
   <string name="textSyncWebDav">Sincronizza</string>
+  <string name="textPreviousEpisodesTitle">Episodi precedenti</string>
+  <plurals name="textPreviousEpisodesDescription">
+    <item quantity="one">%d episodio precedente non è segnato come visto.</item>
+    <item quantity="many">%d episodi precedenti non sono segnati come visti.</item>
+    <item quantity="other">%d episodi precedenti non sono segnati come visti.</item>
+  </plurals>
+  <string name="textPreviousEpisodesMarkAll">Segna anche quelli come visti</string>
+  <string name="textPreviousEpisodesOnlyThis">Solo questo</string>
 </resources>
