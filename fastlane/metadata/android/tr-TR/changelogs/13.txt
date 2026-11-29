@@ -1,0 +1,2 @@
+• İlerleme ekranından bölümü izlendi olarak işaretleme düzeltildi: tekrar dokunmak önceki bölümün işaretini kaldırıyordu ve kalan bölüm sayısı hiç azalmıyordu. Etkilenen bölümler güncellemeyle onarılır.
+• Showly yedeğinden içe aktarılan, tamamen izlenmiş sezonlar artık izlendi olarak görünüyor; biten diziler İzlemeye Devam Edilen bölümünden çıkıyor.

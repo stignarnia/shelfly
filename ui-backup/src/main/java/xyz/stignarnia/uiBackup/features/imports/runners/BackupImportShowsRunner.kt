@@ -547,18 +547,10 @@ internal class BackupImportShowsRunner
             .filterNot { localSeasonsIds.contains(it.ids?.tmdb) }
             .map { mappers.season.fromNetwork(it) }
             .map { remoteSeason ->
-              val isWatchedNumber =
-                backupSeason
-                  .any { it.seasonNumber == remoteSeason.number }
-
-              val isWatchedSize =
-                backupEpisodes
-                  .count { it.seasonNumber == remoteSeason.number } == remoteSeason.episodes.size
-
               mappers.season.toDatabase(
                 season = remoteSeason,
                 showId = IdTmdb(show.tmdbId),
-                isWatched = isWatchedNumber && isWatchedSize,
+                isWatched = isImportedSeasonWatched(remoteSeason, backupEpisodes, localEpisodesIds),
               )
             }
 

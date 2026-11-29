@@ -1,3 +1,4 @@
-Shelfly 4.0.11
+Shelfly 4.0.12
 
-• Absturz beim Öffnen des Import-Bildschirms unter Backup & Wiederherstellung behoben.
+• Markieren einer Folge als gesehen im Fortschritt behoben: Erneutes Tippen hob die Markierung der vorherigen Folge auf und die Anzahl verbleibender Folgen sank nie. Betroffene Folgen werden beim Update repariert.
+• Vollständig gesehene, aus einem Showly-Backup importierte Staffeln werden jetzt als gesehen angezeigt, sodass beendete Serien nicht mehr unter Watching stehen.

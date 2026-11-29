@@ -1,3 +1,4 @@
-Shelfly 4.0.11
+Shelfly 4.0.12
 
-• Risolto un arresto anomalo all'apertura della schermata di importazione in Backup & Ripristino.
+• Corretto il segna come visto dai Progressi: un nuovo tocco toglieva il visto all'episodio precedente e il contatore degli episodi mancanti non scendeva mai. Gli episodi interessati vengono riparati con l'aggiornamento.
+• Le stagioni viste per intero importate da un backup di Showly ora risultano viste, e le serie finite escono da Visione in corso.

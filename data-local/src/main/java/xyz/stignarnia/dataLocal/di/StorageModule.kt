@@ -13,6 +13,7 @@ import xyz.stignarnia.dataLocal.database.migrations.DATABASE_NAME
 import xyz.stignarnia.dataLocal.database.migrations.MIGRATION_42_43
 import xyz.stignarnia.dataLocal.database.migrations.MIGRATION_43_44
 import xyz.stignarnia.dataLocal.database.migrations.MIGRATION_44_45
+import xyz.stignarnia.dataLocal.database.migrations.MIGRATION_45_46
 import xyz.stignarnia.dataLocal.utilities.TransactionsProvider
 import javax.inject.Singleton
 
@@ -36,7 +37,7 @@ class StorageModule {
         // That makes the upstream migration chain for versions 1 to 41 unreachable, so it is gone.
         fallbackToDestructiveMigration(dropAllTables = true)
         // Everything from 42 onwards migrates properly - there is user data worth keeping now.
-        addMigrations(MIGRATION_42_43, MIGRATION_43_44, MIGRATION_44_45)
+        addMigrations(MIGRATION_42_43, MIGRATION_43_44, MIGRATION_44_45, MIGRATION_45_46)
       }.build()
   }
 

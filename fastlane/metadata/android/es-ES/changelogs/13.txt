@@ -1,0 +1,2 @@
+• Se corrigió marcar un episodio como visto desde Progreso: volver a pulsar desmarcaba el episodio anterior y el contador de episodios restantes nunca bajaba. Los episodios afectados se reparan al actualizar.
+• Las temporadas vistas por completo e importadas desde una copia de Showly ahora aparecen como vistas, y las series terminadas salen de Viendo.

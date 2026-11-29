@@ -1,3 +1,4 @@
-Shelfly 4.0.11
+Shelfly 4.0.12
 
-• Se solucionó un cierre inesperado al abrir la pantalla de importación en Copia de seguridad y restauración.
+• Se corrigió marcar un episodio como visto desde Progreso: volver a pulsar desmarcaba el episodio anterior y el contador de episodios restantes nunca bajaba. Los episodios afectados se reparan al actualizar.
+• Las temporadas vistas por completo e importadas desde una copia de Showly ahora aparecen como vistas, y las series terminadas salen de Viendo.

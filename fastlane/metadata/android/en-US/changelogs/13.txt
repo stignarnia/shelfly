@@ -1,0 +1,2 @@
+• Fixed marking an episode watched from Progress: tapping again un-marked the previous episode and the episodes-left count never went down. Affected episodes are repaired on update.
+• Seasons fully watched but imported from a Showly backup now show as watched, so finished shows move out of Watching.

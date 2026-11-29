@@ -1,0 +1,2 @@
+• Korjattu jakson merkitseminen katsotuksi Edistyminen-näkymästä: uusi napautus poisti edellisen jakson merkinnän, eikä jäljellä olevien jaksojen määrä koskaan pienentynyt. Kärsineet jaksot korjataan päivityksen yhteydessä.
+• Kokonaan katsotut, Showly-varmuuskopiosta tuodut tuotantokaudet näkyvät nyt katsottuina, joten valmiit sarjat siirtyvät pois Katsottavana-osiosta.

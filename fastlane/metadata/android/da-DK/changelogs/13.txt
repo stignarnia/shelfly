@@ -1,0 +1,2 @@
+• Rettet markering af et afsnit som set fra Fremskridt: et nyt tryk fjernede markeringen af det forrige afsnit, og antallet af resterende afsnit faldt aldrig. Berørte afsnit repareres ved opdateringen.
+• Fuldt sete sæsoner importeret fra en Showly-sikkerhedskopi vises nu som sete, så færdige serier flytter ud af Ser.

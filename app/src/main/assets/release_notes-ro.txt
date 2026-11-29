@@ -1,3 +1,4 @@
-Shelfly 4.0.11
+Shelfly 4.0.12
 
-• S-a remediat o oprire neașteptată la deschiderea ecranului de import din Copiere de rezervă și restaurare.
+• S-a remediat marcarea unui episod ca vizionat din Progres: o nouă atingere demarca episodul anterior, iar numărul de episoade rămase nu scădea niciodată. Episoadele afectate sunt reparate la actualizare.
+• Sezoanele vizionate integral importate dintr-o copie Showly apar acum ca vizionate, iar serialele terminate ies din Vizionare.

@@ -1,0 +1,2 @@
+• Correction du marquage d'un épisode comme vu depuis Progression : un nouvel appui démarquait l'épisode précédent et le nombre d'épisodes restants ne diminuait jamais. Les épisodes concernés sont réparés lors de la mise à jour.
+• Les saisons entièrement vues importées d'une sauvegarde Showly s'affichent désormais comme vues, et les séries terminées quittent En cours de lecture.

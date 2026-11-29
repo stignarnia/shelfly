@@ -84,7 +84,7 @@ class EpisodeMapper
           Ids.EMPTY.copy(
             tvdb = IdTvdb(episodeDb.idShowTvdb),
             imdb = IdImdb(episodeDb.idShowImdb),
-            tmdb = IdTmdb(episodeDb.idShowTmdb),
+            tmdb = IdTmdb(episodeDb.idTmdb),
           ),
         title = episodeDb.title,
         number = episodeDb.episodeNumber,

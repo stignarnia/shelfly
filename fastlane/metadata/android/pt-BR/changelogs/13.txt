@@ -1,0 +1,2 @@
+• Corrigida a marcação de um episódio como visto a partir do Progresso: tocar novamente desmarcava o episódio anterior e a contagem de episódios restantes nunca diminuía. Os episódios afetados são reparados ao atualizar.
+• Temporadas totalmente vistas importadas de uma cópia do Showly agora aparecem como vistas, e as séries terminadas saem de Assistindo.
