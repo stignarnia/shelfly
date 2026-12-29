@@ -43,6 +43,8 @@
   <string name="textWebDavErrorNotFound">Kansiota ei löytynyt eikä sitä voitu luoda. Tarkista URL.</string>
   <string name="textWebDavErrorTls">Suojattua yhteyttä ei voitu muodostaa. Palvelimen varmenteeseen ei luoteta.</string>
   <string name="textWebDavErrorUnreachable">Palvelimeen ei saatu yhteyttä. Tarkista osoite ja verkkoyhteys.</string>
+  <string name="textWebDavErrorLocalNetwork">Lähiverkon palvelimeen ei saatu yhteyttä. Salli Shelflylle pääsy lähellä oleviin laitteisiin Androidin asetuksissa.</string>
+  <string name="textWebDavErrorInsecure">http:// toimii vain lähiverkon palvelimilla. Käytä https://-osoitetta.</string>
   <string name="textWebDavErrorUnexpected">Palvelin vastasi odottamattomasti.</string>
   <string name="textBackupNotificationErrorTitle">Varmuuskopiointi epäonnistui</string>
 

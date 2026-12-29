@@ -1,0 +1,2 @@
+• Behoben: WebDAV-Server im lokalen Netzwerk mit http://-Adresse wurden als nicht erreichbar gemeldet. Die App warnt, dass diese Verbindungen unverschlüsselt sind.
+• Unter Android 17 fragt Shelfly jetzt nach der Berechtigung, einen WebDAV-Server im lokalen Netzwerk zu erreichen.

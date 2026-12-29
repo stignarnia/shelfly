@@ -1,0 +1,2 @@
+• Rettet: WebDAV-servere på dit lokale netværk med en http://-adresse blev meldt utilgængelige. Appen advarer om, at forbindelserne ikke er krypterede.
+• På Android 17 beder Shelfly nu om tilladelse til at nå en WebDAV-server på dit lokale netværk.

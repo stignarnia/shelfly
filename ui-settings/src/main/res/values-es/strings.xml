@@ -122,6 +122,7 @@
   <string name="textSettingsWebDavDescription">Haz una copia de seguridad de tu colección en un servidor propio.</string>
   <string name="textSettingsWebDavNotConfigured">No configurado</string>
   <string name="textSettingsWebDavDialogMessage">Introduce la dirección de la carpeta de copias de seguridad y las credenciales de acceso.</string>
+  <string name="textSettingsWebDavHttpWarning">Sin cifrar. Otras personas en la red podrían leer tu contraseña y tus copias.</string>
   <string name="textSettingsWebDavUrlHint">URL de la carpeta</string>
   <string name="textSettingsWebDavUsernameHint">Usuario</string>
   <string name="textSettingsWebDavPasswordHint">Contraseña</string>

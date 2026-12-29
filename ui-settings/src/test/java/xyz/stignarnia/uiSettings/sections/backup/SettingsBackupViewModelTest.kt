@@ -9,6 +9,7 @@ import io.mockk.every
 import io.mockk.impl.annotations.MockK
 import io.mockk.impl.annotations.RelaxedMockK
 import io.mockk.verify
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Rule
@@ -127,5 +128,44 @@ class SettingsBackupViewModelTest {
       assertThat(completed).isTrue()
       coVerify(exactly = 1) { syncDevicesUseCase.deleteDevice(credentials, "dev2") }
       coVerify(atLeast = 1) { syncDevicesUseCase.listDevices(credentials) }
+    }
+
+  @Test
+  fun `testConnection should wait for the local network permission and then run`() =
+    runTest {
+      val credentials = WebDavCredentials("http://192.168.1.191:5000/", "", "")
+      coEvery { webDavClient.needsLocalNetworkAccess(credentials) } returns true
+      coEvery { webDavClient.testConnection(credentials) } returns Result.success(Unit)
+
+      SUT.testConnection(credentials.url, "", "")
+
+      assertThat(SUT.eventFlow.first()).isEqualTo(SettingsBackupUiEvent.RequestLocalNetworkAccess)
+      assertThat(SUT.uiState.value.connectionTest).isEqualTo(ConnectionTest.Testing)
+      coVerify(exactly = 0) { webDavClient.testConnection(any()) }
+
+      SUT.onLocalNetworkAccessAnswered()
+
+      assertThat(SUT.uiState.value.connectionTest).isEqualTo(ConnectionTest.Succeeded)
+    }
+
+  @Test
+  fun `testConnection should run straight away when no permission is needed`() =
+    runTest {
+      coEvery { webDavClient.needsLocalNetworkAccess(any()) } returns false
+      coEvery { webDavClient.testConnection(any()) } returns Result.success(Unit)
+
+      SUT.testConnection("https://example.com/dav/", "user", "pass")
+
+      assertThat(SUT.uiState.value.connectionTest).isEqualTo(ConnectionTest.Succeeded)
+    }
+
+  @Test
+  fun `saveWebDav should ask for the local network permission when the server needs it`() =
+    runTest {
+      coEvery { webDavClient.needsLocalNetworkAccess(any()) } returns true
+
+      SUT.saveWebDav("http://192.168.1.191:5000/", "", "")
+
+      assertThat(SUT.eventFlow.first()).isEqualTo(SettingsBackupUiEvent.RequestLocalNetworkAccess)
     }
 }

@@ -123,6 +123,7 @@
   <string name="textSettingsWebDavDescription">Twórz kopie zapasowe swojej kolekcji na własnym serwerze.</string>
   <string name="textSettingsWebDavNotConfigured">Nie skonfigurowano</string>
   <string name="textSettingsWebDavDialogMessage">Wprowadź adres folderu na kopie zapasowe oraz dane logowania.</string>
+  <string name="textSettingsWebDavHttpWarning">Bez szyfrowania. Inne osoby w sieci mogą odczytać hasło i kopie zapasowe.</string>
   <string name="textSettingsWebDavUrlHint">Adres URL folderu</string>
   <string name="textSettingsWebDavUsernameHint">Nazwa użytkownika</string>
   <string name="textSettingsWebDavPasswordHint">Hasło</string>

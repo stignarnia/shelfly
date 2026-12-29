@@ -45,6 +45,8 @@
   <string name="textWebDavErrorNotFound">Nie znaleziono folderu i nie można go utworzyć. Sprawdź adres URL.</string>
   <string name="textWebDavErrorTls">Nie można nawiązać bezpiecznego połączenia. Certyfikat serwera nie jest zaufany.</string>
   <string name="textWebDavErrorUnreachable">Nie można połączyć się z serwerem. Sprawdź adres i połączenie sieciowe.</string>
+  <string name="textWebDavErrorLocalNetwork">Nie można połączyć się z serwerem w sieci lokalnej. Zezwól Shelfly na dostęp do urządzeń w pobliżu w ustawieniach Androida.</string>
+  <string name="textWebDavErrorInsecure">http:// działa tylko z serwerami w sieci lokalnej. Użyj adresu https://.</string>
   <string name="textWebDavErrorUnexpected">Serwer odpowiedział w nieoczekiwany sposób.</string>
   <string name="textBackupNotificationErrorTitle">Błąd kopii zapasowej</string>
 

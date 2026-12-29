@@ -44,6 +44,8 @@
   <string name="textWebDavErrorNotFound">Carpeta no encontrada y no se pudo crear. Comprueba la URL.</string>
   <string name="textWebDavErrorTls">No se pudo establecer una conexión segura. El certificado del servidor no es de confianza.</string>
   <string name="textWebDavErrorUnreachable">No se pudo conectar con el servidor. Comprueba la dirección y tu conexión.</string>
+  <string name="textWebDavErrorLocalNetwork">No se pudo conectar con el servidor en tu red local. Permite que Shelfly acceda a dispositivos cercanos en los ajustes de Android.</string>
+  <string name="textWebDavErrorInsecure">http:// solo funciona con servidores en tu red local. Usa una dirección https://.</string>
   <string name="textWebDavErrorUnexpected">El servidor respondió de manera inesperada.</string>
   <string name="textBackupNotificationErrorTitle">Error al realizar copia de seguridad</string>
 

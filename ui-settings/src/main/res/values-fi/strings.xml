@@ -121,6 +121,7 @@
   <string name="textSettingsWebDavDescription">Varmuuskopioi kokoelmasi omalle palvelimellesi.</string>
   <string name="textSettingsWebDavNotConfigured">Ei määritetty</string>
   <string name="textSettingsWebDavDialogMessage">Anna kansion osoite, johon varmuuskopiot tallennetaan, sekä kirjautumistiedot.</string>
+  <string name="textSettingsWebDavHttpWarning">Ei salattu. Muut verkon käyttäjät voivat lukea salasanasi ja varmuuskopiosi.</string>
   <string name="textSettingsWebDavUrlHint">Kansion URL</string>
   <string name="textSettingsWebDavUsernameHint">Käyttäjätunnus</string>
   <string name="textSettingsWebDavPasswordHint">Salasana</string>

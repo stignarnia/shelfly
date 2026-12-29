@@ -121,6 +121,7 @@
   <string name="textSettingsWebDavDescription">Koleksiyonunuzu kontrol ettiğiniz bir sunucuya yedekleyin.</string>
   <string name="textSettingsWebDavNotConfigured">Yapılandırılmadı</string>
   <string name="textSettingsWebDavDialogMessage">Yedeklerin gideceği klasörün adresini ve erişim kimlik bilgilerini girin.</string>
+  <string name="textSettingsWebDavHttpWarning">Şifrelenmemiş. Ağdaki başkaları parolanızı ve yedeklerinizi okuyabilir.</string>
   <string name="textSettingsWebDavUrlHint">Klasör URL\'si</string>
   <string name="textSettingsWebDavUsernameHint">Kullanıcı adı</string>
   <string name="textSettingsWebDavPasswordHint">Şifre</string>

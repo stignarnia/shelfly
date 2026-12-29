@@ -1,0 +1,2 @@
+• Yerel ağdaki http:// adresli WebDAV sunucularının ulaşılamaz olarak bildirilmesi düzeltildi. Uygulama, bu bağlantıların şifrelenmediği konusunda uyarır.
+• Android 17'de Shelfly artık yerel ağınızdaki bir WebDAV sunucusuna erişmek için izin istiyor.

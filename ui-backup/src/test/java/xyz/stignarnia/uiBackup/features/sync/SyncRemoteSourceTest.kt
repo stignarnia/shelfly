@@ -169,6 +169,8 @@ private class FakeWebDavClient(
 
   override suspend fun testConnection(credentials: WebDavCredentials) = Result.success(Unit)
 
+  override suspend fun needsLocalNetworkAccess(credentials: WebDavCredentials) = false
+
   override suspend fun put(
     credentials: WebDavCredentials,
     fileName: String,

@@ -1,0 +1,2 @@
+• Naprawiono serwery WebDAV w sieci lokalnej z adresem http://, zgłaszane jako nieosiągalne. Aplikacja ostrzega, że te połączenia nie są szyfrowane.
+• W Androidzie 17 Shelfly prosi teraz o zgodę na dostęp do serwera WebDAV w sieci lokalnej.

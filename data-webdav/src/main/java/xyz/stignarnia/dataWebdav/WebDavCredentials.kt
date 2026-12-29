@@ -20,6 +20,9 @@ data class WebDavCredentials(
   val isComplete: Boolean
     get() = url.isNotBlank()
 
+  val isAnonymous: Boolean
+    get() = username.isBlank() && password.isBlank()
+
   companion object {
     val EMPTY = WebDavCredentials(url = "", username = "", password = "")
   }

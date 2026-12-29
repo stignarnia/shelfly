@@ -29,6 +29,16 @@ sealed class WebDavError(
     cause: Throwable,
   ) : WebDavError("Could not reach the server.", cause)
 
+  /** The server is on the local network and could not be reached while the app lacks the permission Android 17 requires for that. */
+  class LocalNetworkBlocked(
+    cause: Throwable,
+  ) : WebDavError("Local network access is not granted.", cause)
+
+  /** The address is plain HTTP and the server is not on a private network, so credentials would cross the internet unencrypted. */
+  class InsecureConnection(
+    cause: Throwable,
+  ) : WebDavError("Plain HTTP is only allowed on a private network.", cause)
+
   /** The server answered, but with something unexpected. */
   class UnexpectedResponse(
     val code: Int,

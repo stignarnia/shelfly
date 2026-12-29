@@ -123,6 +123,7 @@
   <string name="textSettingsWebDavDescription">Зберігайте резервні копії колекції на власному сервері.</string>
   <string name="textSettingsWebDavNotConfigured">Не налаштовано</string>
   <string name="textSettingsWebDavDialogMessage">Введіть адресу папки для резервних копій та облікові дані для доступу.</string>
+  <string name="textSettingsWebDavHttpWarning">Без шифрування. Інші користувачі мережі можуть прочитати пароль і резервні копії.</string>
   <string name="textSettingsWebDavUrlHint">URL папки</string>
   <string name="textSettingsWebDavUsernameHint">Ім\'я користувача</string>
   <string name="textSettingsWebDavPasswordHint">Пароль</string>

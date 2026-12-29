@@ -121,6 +121,7 @@
   <string name="textSettingsWebDavDescription">Sikkerhedskopier din samling til en server, du kontrollerer.</string>
   <string name="textSettingsWebDavNotConfigured">Ikke konfigureret</string>
   <string name="textSettingsWebDavDialogMessage">Indtast adressen på den mappe, sikkerhedskopier skal gemmes i, samt legitimationsoplysningerne.</string>
+  <string name="textSettingsWebDavHttpWarning">Ikke krypteret. Andre på netværket kan læse din adgangskode og dine sikkerhedskopier.</string>
   <string name="textSettingsWebDavUrlHint">Mappe-URL</string>
   <string name="textSettingsWebDavUsernameHint">Brugernavn</string>
   <string name="textSettingsWebDavPasswordHint">Adgangskode</string>

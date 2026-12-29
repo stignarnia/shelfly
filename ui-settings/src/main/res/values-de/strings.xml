@@ -121,6 +121,7 @@
   <string name="textSettingsWebDavDescription">Sichern Sie Ihre Sammlung auf einem eigenen Server.</string>
   <string name="textSettingsWebDavNotConfigured">Nicht konfiguriert</string>
   <string name="textSettingsWebDavDialogMessage">Geben Sie die Ordneradresse für Backups und die Zugangsdaten ein.</string>
+  <string name="textSettingsWebDavHttpWarning">Nicht verschlüsselt. Andere im Netzwerk könnten Ihr Passwort und Ihre Backups lesen.</string>
   <string name="textSettingsWebDavUrlHint">Ordner-URL</string>
   <string name="textSettingsWebDavUsernameHint">Benutzername</string>
   <string name="textSettingsWebDavPasswordHint">Passwort</string>

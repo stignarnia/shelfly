@@ -9,6 +9,7 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
+import java.net.InetAddress
 
 class OkHttpWebDavClientTest {
   private lateinit var server: MockWebServer
@@ -24,7 +25,19 @@ class OkHttpWebDavClientTest {
   @Before
   fun setUp() {
     server = MockWebServer().apply { start() }
-    SUT = OkHttpWebDavClient(OkHttpClient(), Dispatchers.Unconfined)
+    SUT = createClient()
+  }
+
+  private fun createClient(
+    isLocalNetworkGranted: Boolean = true,
+    addresses: List<String>? = null,
+    isPrivate: (InetAddress) -> Boolean = { true },
+  ): OkHttpWebDavClient {
+    val builder = OkHttpClient.Builder().addNetworkInterceptor(PrivateCleartextInterceptor(isPrivate))
+    if (addresses != null) {
+      builder.dns { addresses.map(InetAddress::getByName) }
+    }
+    return OkHttpWebDavClient(builder.build(), { isLocalNetworkGranted }, Dispatchers.Unconfined)
   }
 
   @After
@@ -45,6 +58,80 @@ class OkHttpWebDavClientTest {
       assertThat(request.path).isEqualTo("/backups/shelfly_export_1.json")
       assertThat(request.getHeader("Authorization")).startsWith("Basic ")
       assertThat(request.body.readUtf8()).isEqualTo("""{"version":3}""")
+    }
+
+  @Test
+  fun `Should send no credentials to an anonymous server`() =
+    runTest {
+      server.enqueue(MockResponse().setResponseCode(207))
+
+      val result = SUT.testConnection(credentials().copy(username = "", password = ""))
+
+      assertThat(result.isSuccess).isTrue()
+      assertThat(server.takeRequest().getHeader("Authorization")).isNull()
+    }
+
+  @Test
+  fun `Should need local network access only for local servers`() =
+    runTest {
+      val expected =
+        mapOf(
+          "192.168.1.191" to true,
+          "10.0.0.2" to true,
+          "172.16.0.1" to true,
+          "169.254.1.1" to true,
+          "100.64.0.1" to true,
+          "fd00::1" to true,
+          "fe80::1" to true,
+          "127.0.0.1" to false,
+          "100.128.0.1" to false,
+          "93.184.216.34" to false,
+          "2606:4700::1111" to false,
+        )
+
+      expected.forEach { (address, isLocal) ->
+        val client = createClient(isLocalNetworkGranted = false, addresses = listOf(address))
+        val credentials = credentials().copy(url = "https://dav.example.com/")
+        assertThat(client.needsLocalNetworkAccess(credentials)).isEqualTo(isLocal)
+      }
+    }
+
+  @Test
+  fun `Should recognise local host names without resolving them`() =
+    runTest {
+      val client = createClient(isLocalNetworkGranted = false, addresses = emptyList())
+
+      assertThat(client.needsLocalNetworkAccess(credentials().copy(url = "http://nas.local:5000/"))).isTrue()
+      assertThat(client.needsLocalNetworkAccess(credentials().copy(url = "http://nas/"))).isTrue()
+    }
+
+  @Test
+  fun `Should not need local network access once it is granted`() =
+    runTest {
+      val client = createClient(isLocalNetworkGranted = true, addresses = listOf("192.168.1.191"))
+
+      assertThat(client.needsLocalNetworkAccess(credentials().copy(url = "http://192.168.1.191/"))).isFalse()
+    }
+
+  @Test
+  fun `Should blame the missing permission when a local server cannot be reached`() =
+    runTest {
+      val client = createClient(isLocalNetworkGranted = false, addresses = emptyList())
+
+      val result = client.testConnection(credentials().copy(url = "http://nas.local/"))
+
+      assertThat(result.exceptionOrNull()).isInstanceOf(WebDavError.LocalNetworkBlocked::class.java)
+    }
+
+  @Test
+  fun `Should send nothing over plain HTTP to a server that is not private`() =
+    runTest {
+      val client = createClient(isPrivate = { false })
+
+      val result = client.testConnection(credentials())
+
+      assertThat(result.exceptionOrNull()).isInstanceOf(WebDavError.InsecureConnection::class.java)
+      assertThat(server.requestCount).isEqualTo(0)
     }
 
   @Test

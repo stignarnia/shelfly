@@ -30,6 +30,8 @@
   <string name="textWebDavErrorNotFound">Mappe ikke fundet, og den kunne ikke oprettes. Tjek URL.</string>
   <string name="textWebDavErrorTls">Kunne ikke etablere en sikker forbindelse. Serverens certifikat blev ikke betroet.</string>
   <string name="textWebDavErrorUnreachable">Kunne ikke nå serveren. Tjek adressen og din forbindelse.</string>
+  <string name="textWebDavErrorLocalNetwork">Kunne ikke nå serveren på dit lokale netværk. Giv Shelfly adgang til enheder i nærheden i Android-indstillingerne.</string>
+  <string name="textWebDavErrorInsecure">http:// virker kun til servere på dit lokale netværk. Brug en https://-adresse.</string>
   <string name="textWebDavErrorUnexpected">Serveren svarede uventet.</string>
   <string name="textBackupNotificationErrorTitle">Sikkerhedskopiering mislykkedes</string>
   <string name="textBackupExportSchedule">Tidsplan</string>

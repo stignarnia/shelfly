@@ -44,6 +44,8 @@
   <string name="textWebDavErrorNotFound">Dossier introuvable et création impossible. Vérifiez l\'URL.</string>
   <string name="textWebDavErrorTls">Impossible d\'établir une connexion sécurisée. Le certificat du serveur n\'est pas approuvé.</string>
   <string name="textWebDavErrorUnreachable">Impossible de joindre le serveur. Vérifiez l\'adresse et votre connexion.</string>
+  <string name="textWebDavErrorLocalNetwork">Impossible de joindre le serveur sur votre réseau local. Autorisez Shelfly à accéder aux appareils à proximité dans les paramètres Android.</string>
+  <string name="textWebDavErrorInsecure">http:// ne fonctionne que pour les serveurs de votre réseau local. Utilisez une adresse https://.</string>
   <string name="textWebDavErrorUnexpected">Le serveur a répondu de manière inattendue.</string>
   <string name="textBackupNotificationErrorTitle">Échec de la sauvegarde</string>
 

@@ -140,6 +140,7 @@
   <string name="textSettingsWebDavDescription">Back your collection up to a server you control.</string>
   <string name="textSettingsWebDavNotConfigured">Not configured</string>
   <string name="textSettingsWebDavDialogMessage">Enter the address of the folder backups should go into, and the credentials for it.</string>
+  <string name="textSettingsWebDavHttpWarning">Not encrypted. Others on the network could read your password and backups.</string>
   <string name="textSettingsWebDavUrlHint">Folder URL</string>
   <string name="textSettingsWebDavUsernameHint">Username</string>
   <string name="textSettingsWebDavPasswordHint">Password</string>

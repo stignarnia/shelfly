@@ -44,6 +44,8 @@
   <string name="textWebDavErrorNotFound">Pasta não encontrada e não foi possível criá-la. Verifique o URL.</string>
   <string name="textWebDavErrorTls">Não foi possível estabelecer uma ligação segura. O certificado do servidor não é fidedigno.</string>
   <string name="textWebDavErrorUnreachable">Não foi possível contactar o servidor. Verifique o endereço e a sua ligação.</string>
+  <string name="textWebDavErrorLocalNetwork">Não foi possível contactar o servidor na sua rede local. Permita que o Shelfly aceda a dispositivos próximos nas definições do Android.</string>
+  <string name="textWebDavErrorInsecure">http:// só funciona com servidores na sua rede local. Use um endereço https://.</string>
   <string name="textWebDavErrorUnexpected">O servidor respondeu de forma inesperada.</string>
   <string name="textBackupNotificationErrorTitle">Falha no backup</string>
 

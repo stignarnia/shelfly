@@ -30,6 +30,8 @@
   <string name="textWebDavErrorNotFound">Klasör bulunamadı ve oluşturulamadı. URL\'yi kontrol edin.</string>
   <string name="textWebDavErrorTls">Güvenli bağlantı kurulamadı. Sunucu sertifikasına güvenilmiyor.</string>
   <string name="textWebDavErrorUnreachable">Sunucuya ulaşılamadı. Adresi ve bağlantınızı kontrol edin.</string>
+  <string name="textWebDavErrorLocalNetwork">Yerel ağınızdaki sunucuya ulaşılamadı. Android ayarlarından Shelfly\'nin yakındaki cihazlara erişmesine izin verin.</string>
+  <string name="textWebDavErrorInsecure">http:// yalnızca yerel ağınızdaki sunucularda çalışır. https:// adresi kullanın.</string>
   <string name="textWebDavErrorUnexpected">Sunucu beklenmedik bir yanıt verdi.</string>
   <string name="textBackupNotificationErrorTitle">Yedekleme Başarısız</string>
 

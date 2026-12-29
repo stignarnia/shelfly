@@ -43,6 +43,8 @@
   <string name="textWebDavErrorNotFound">Ordner nicht gefunden und konnte nicht erstellt werden. Überprüfen Sie die URL.</string>
   <string name="textWebDavErrorTls">Sichere Verbindung konnte nicht hergestellt werden. Dem Serverzertifikat wird nicht vertraut.</string>
   <string name="textWebDavErrorUnreachable">Server nicht erreichbar. Überprüfen Sie Adresse und Internetverbindung.</string>
+  <string name="textWebDavErrorLocalNetwork">Server im lokalen Netzwerk nicht erreichbar. Erlauben Sie Shelfly in den Android-Einstellungen den Zugriff auf Geräte in der Nähe.</string>
+  <string name="textWebDavErrorInsecure">http:// funktioniert nur für Server im lokalen Netzwerk. Verwenden Sie eine https://-Adresse.</string>
   <string name="textWebDavErrorUnexpected">Der Server hat unerwartet geantwortet.</string>
   <string name="textBackupNotificationErrorTitle">Sicherung fehlgeschlagen</string>
 

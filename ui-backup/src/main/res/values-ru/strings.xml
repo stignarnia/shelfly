@@ -32,6 +32,8 @@
   <string name="textWebDavErrorNotFound">Папка не найдена и не может быть создана. Проверьте URL.</string>
   <string name="textWebDavErrorTls">Не удалось установить защищенное соединение. Сертификат сервера не является доверенным.</string>
   <string name="textWebDavErrorUnreachable">Не удалось подключиться к серверу. Проверьте адрес и соединение.</string>
+  <string name="textWebDavErrorLocalNetwork">Не удалось подключиться к серверу в локальной сети. Разрешите Shelfly доступ к устройствам поблизости в настройках Android.</string>
+  <string name="textWebDavErrorInsecure">http:// работает только для серверов в локальной сети. Используйте адрес https://.</string>
   <string name="textWebDavErrorUnexpected">Сервер вернул неожиданный ответ.</string>
   <string name="textBackupNotificationErrorTitle">Ошибка резервного копирования</string>
 

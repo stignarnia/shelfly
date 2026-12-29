@@ -1,5 +1,4 @@
-Shelfly 4.0.12
+Shelfly 4.0.13
 
-• Korjattu Edistyminen-painike, joka poisti edellisen jakson merkinnän eikä päivittänyt jäljellä olevia. Kärsineet jaksot korjataan.
-• Kokonaan katsotut, Showly-varmuuskopiosta tuodut tuotantokaudet näkyvät nyt katsottuina, joten valmiit sarjat siirtyvät pois Katsottavana-osiosta.
-• Jakson merkitseminen katsotuksi tarjoaa nyt myös aiempien katsomattomien merkitsemistä. Valitse Aina, Ei koskaan tai Kysy asetuksista.
+• Korjattu: lähiverkon WebDAV-palvelimet, joilla on http://-osoite, näkyivät tavoittamattomina. Sovellus varoittaa, ettei yhteyttä ole salattu.
+• Android 17:ssä Shelfly pyytää nyt lupaa yhdistää lähiverkossa olevaan WebDAV-palvelimeen.

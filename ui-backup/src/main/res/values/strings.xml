@@ -49,6 +49,8 @@
   <string name="textWebDavErrorNotFound">Folder not found, and it could not be created. Check the URL.</string>
   <string name="textWebDavErrorTls">Could not establish a secure connection. The server\'s certificate was rejected.</string>
   <string name="textWebDavErrorUnreachable">Could not reach the server. Check the address and your connection.</string>
+  <string name="textWebDavErrorLocalNetwork">Could not reach the server on your local network. Allow Shelfly to access nearby devices in Android settings.</string>
+  <string name="textWebDavErrorInsecure">http:// only works for servers on your local network. Use an https:// address.</string>
   <string name="textWebDavErrorUnexpected">The server responded unexpectedly.</string>
   <string name="textBackupNotificationErrorTitle">Backup Failed</string>
 

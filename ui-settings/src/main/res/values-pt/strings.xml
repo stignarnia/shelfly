@@ -122,6 +122,7 @@
   <string name="textSettingsWebDavDescription">Faça cópia de segurança da sua coleção num servidor controlado por si.</string>
   <string name="textSettingsWebDavNotConfigured">Não configurado</string>
   <string name="textSettingsWebDavDialogMessage">Introduza o endereço da pasta onde guardar as cópias e as credenciais de acesso.</string>
+  <string name="textSettingsWebDavHttpWarning">Sem encriptação. Outras pessoas na rede podem ler a sua palavra-passe e as cópias.</string>
   <string name="textSettingsWebDavUrlHint">URL da pasta</string>
   <string name="textSettingsWebDavUsernameHint">Nome de utilizador</string>
   <string name="textSettingsWebDavPasswordHint">Palavra-passe</string>

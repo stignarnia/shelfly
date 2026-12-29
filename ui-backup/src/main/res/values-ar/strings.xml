@@ -34,6 +34,8 @@
   <string name="textWebDavErrorNotFound">المجلد غير موجود، ولم يمكن إنشاؤه. تحقق من عنوان URL.</string>
   <string name="textWebDavErrorTls">تعذر إنشاء اتصال آمن. لم يتم الوثوق بشهادة الخادم.</string>
   <string name="textWebDavErrorUnreachable">تعذر الوصول إلى الخادم. تحقق من العنوان واتصالك.</string>
+  <string name="textWebDavErrorLocalNetwork">تعذر الوصول إلى الخادم على شبكتك المحلية. اسمح لتطبيق Shelfly بالوصول إلى الأجهزة المجاورة في إعدادات Android.</string>
+  <string name="textWebDavErrorInsecure">يعمل http:// فقط مع الخوادم على شبكتك المحلية. استخدم عنوان https://.</string>
   <string name="textWebDavErrorUnexpected">استجاب الخادم بشكل غير متوقع.</string>
   <string name="textBackupNotificationErrorTitle">فشل النسخ الاحتياطي</string>
   <string name="textBackupExportSchedule">الجدول الزمني</string>

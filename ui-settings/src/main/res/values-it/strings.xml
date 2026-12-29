@@ -122,6 +122,7 @@
   <string name="textSettingsWebDavDescription">Esegui il backup della tua collezione su un server gestito da te.</string>
   <string name="textSettingsWebDavNotConfigured">Non configurato</string>
   <string name="textSettingsWebDavDialogMessage">Inserisci l\'indirizzo della cartella di backup e le credenziali di accesso.</string>
+  <string name="textSettingsWebDavHttpWarning">Non crittografato. Altri sulla rete potrebbero leggere la password e i backup.</string>
   <string name="textSettingsWebDavUrlHint">URL cartella</string>
   <string name="textSettingsWebDavUsernameHint">Nome utente</string>
   <string name="textSettingsWebDavPasswordHint">Password</string>

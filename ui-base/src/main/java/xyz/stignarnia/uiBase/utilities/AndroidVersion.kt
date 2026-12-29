@@ -37,4 +37,9 @@ object AndroidVersion {
   @get:ChecksSdkIntAtLeast(api = Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
   val isAtLeastAndroid14: Boolean
     get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+
+  /** API 37. The ACCESS_LOCAL_NETWORK permission. */
+  @get:ChecksSdkIntAtLeast(api = Build.VERSION_CODES.CINNAMON_BUN)
+  val isAtLeastAndroid17: Boolean
+    get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN
 }

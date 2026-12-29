@@ -4,6 +4,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.Credentials
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -27,6 +28,7 @@ internal class OkHttpWebDavClient
   @Inject
   constructor(
     private val okHttpClient: OkHttpClient,
+    private val localNetworkAccess: LocalNetworkAccess,
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
   ) : WebDavClient {
     companion object {
@@ -68,6 +70,9 @@ internal class OkHttpWebDavClient
           }
         }
       }
+
+    override suspend fun needsLocalNetworkAccess(credentials: WebDavCredentials): Boolean =
+      withContext(dispatcher) { isLocalNetworkUngranted(credentials) }
 
     override suspend fun put(
       credentials: WebDavCredentials,
@@ -149,7 +154,24 @@ internal class OkHttpWebDavClient
     ) = Request
       .Builder()
       .url(url)
-      .header("Authorization", Credentials.basic(credentials.username, credentials.password))
+      .apply {
+        // An anonymous server has no account to match an empty username against, and may reject the attempt.
+        if (!credentials.isAnonymous) {
+          header("Authorization", Credentials.basic(credentials.username, credentials.password))
+        }
+      }
+
+    private fun isLocalNetworkUngranted(credentials: WebDavCredentials): Boolean {
+      if (localNetworkAccess.isGranted()) return false
+      val host = credentials.normalizedUrl.toHttpUrlOrNull()?.host ?: return false
+      if (isLocalHostName(host)) return true
+      return try {
+        okHttpClient.dns.lookup(host).any { it.isLocalNetwork() }
+      } catch (error: IOException) {
+        Timber.w(error, "WebDAV host lookup failed")
+        false
+      }
+    }
 
     /**
      * Runs a blocking OkHttp call off the main thread and maps anything thrown onto [WebDavError], so callers never see a raw OkHttp or TLS exception.
@@ -170,9 +192,18 @@ internal class OkHttpWebDavClient
         } catch (error: SSLException) {
           Timber.w(error, "WebDAV TLS failure")
           Result.failure(WebDavError.TlsFailure(error))
+        } catch (error: PublicCleartextException) {
+          Timber.w(error, "WebDAV over plain HTTP refused")
+          Result.failure(WebDavError.InsecureConnection(error))
         } catch (error: IOException) {
           Timber.w(error, "WebDAV unreachable")
-          Result.failure(WebDavError.Unreachable(error))
+          // A blocked local connection surfaces as an ordinary timeout, so the missing permission is the only clue.
+          Result.failure(
+            when {
+              isLocalNetworkUngranted(credentials) -> WebDavError.LocalNetworkBlocked(error)
+              else -> WebDavError.Unreachable(error)
+            },
+          )
         } catch (error: IllegalArgumentException) {
           // OkHttp rejects a malformed URL here rather than at request time.
           Timber.w(error, "WebDAV URL malformed")

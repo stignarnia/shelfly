@@ -23,6 +23,8 @@ enum class BackupFailure(
   NOT_FOUND(R.string.textWebDavErrorNotFound),
   TLS(R.string.textWebDavErrorTls),
   UNREACHABLE(R.string.textWebDavErrorUnreachable),
+  LOCAL_NETWORK_BLOCKED(R.string.textWebDavErrorLocalNetwork),
+  INSECURE_CONNECTION(R.string.textWebDavErrorInsecure),
   UNEXPECTED_RESPONSE(R.string.textWebDavErrorUnexpected),
   INTERRUPTED(R.string.textSyncNotificationInterruptedContent),
   UNEXPECTED(R.string.textBackupErrorUnexpected),
@@ -35,6 +37,8 @@ enum class BackupFailure(
         is WebDavError.NotFound -> NOT_FOUND
         is WebDavError.TlsFailure -> TLS
         is WebDavError.Unreachable -> UNREACHABLE
+        is WebDavError.LocalNetworkBlocked -> LOCAL_NETWORK_BLOCKED
+        is WebDavError.InsecureConnection -> INSECURE_CONNECTION
         is WebDavError.UnexpectedResponse -> UNEXPECTED_RESPONSE
         is CancellationException -> INTERRUPTED
         else -> UNEXPECTED

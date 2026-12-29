@@ -13,7 +13,10 @@ import xyz.stignarnia.repository.settings.SettingsSyncRepository
 import xyz.stignarnia.repository.settings.SettingsWebDavRepository
 import xyz.stignarnia.uiBackup.BackupFailure
 import xyz.stignarnia.uiBackup.features.sync.SyncDevicesUseCase
+import xyz.stignarnia.uiBase.viewmodel.ChannelsDelegate
+import xyz.stignarnia.uiBase.viewmodel.DefaultChannelsDelegate
 import xyz.stignarnia.uiModel.BackupTarget
+import xyz.stignarnia.uiSettings.sections.backup.SettingsBackupUiEvent.RequestLocalNetworkAccess
 import javax.inject.Inject
 
 @HiltViewModel
@@ -24,9 +27,13 @@ class SettingsBackupViewModel
     private val webDavClient: WebDavClient,
     private val syncRepository: SettingsSyncRepository,
     private val syncDevicesUseCase: SyncDevicesUseCase,
-  ) : ViewModel() {
+  ) : ViewModel(),
+    ChannelsDelegate by DefaultChannelsDelegate() {
     private val state = MutableStateFlow(SettingsBackupUiState())
     val uiState = state.asStateFlow()
+
+    /** The connection test waiting for the local network permission to be answered. */
+    private var pendingTest: WebDavCredentials? = null
 
     fun refresh() {
       state.update { current ->
@@ -69,6 +76,19 @@ class SettingsBackupViewModel
         webDavRepository.backupTarget = BackupTarget.WEBDAV
       }
       refresh()
+      requestLocalNetworkAccessIfNeeded()
+    }
+
+    /**
+     * Asked for while the user is here to answer, because a scheduled backup has no way to.
+     */
+    private fun requestLocalNetworkAccessIfNeeded() {
+      val credentials = webDavCredentials() ?: return
+      viewModelScope.launch {
+        if (webDavClient.needsLocalNetworkAccess(credentials)) {
+          eventChannel.send(RequestLocalNetworkAccess)
+        }
+      }
     }
 
     /**
@@ -100,21 +120,40 @@ class SettingsBackupViewModel
         state.update { it.copy(connectionTest = ConnectionTest.Testing) }
 
         val credentials = WebDavCredentials(url.trim(), username.trim(), password)
-        val result = webDavClient.testConnection(credentials)
-
-        state.update {
-          it.copy(
-            connectionTest =
-              result.fold(
-                onSuccess = { ConnectionTest.Succeeded },
-                onFailure = { error -> ConnectionTest.Failed(BackupFailure.of(error).messageRes) },
-              ),
-          )
+        if (webDavClient.needsLocalNetworkAccess(credentials)) {
+          pendingTest = credentials
+          eventChannel.send(RequestLocalNetworkAccess)
+        } else {
+          runConnectionTest(credentials)
         }
       }
     }
 
+    /**
+     * Runs the test that was waiting for the permission, whatever the answer was.
+     * A refusal does not settle it, because a local address reached through a VPN needs no permission.
+     */
+    fun onLocalNetworkAccessAnswered() {
+      val credentials = pendingTest ?: return
+      pendingTest = null
+      viewModelScope.launch { runConnectionTest(credentials) }
+    }
+
+    private suspend fun runConnectionTest(credentials: WebDavCredentials) {
+      val result = webDavClient.testConnection(credentials)
+      state.update {
+        it.copy(
+          connectionTest =
+            result.fold(
+              onSuccess = { ConnectionTest.Succeeded },
+              onFailure = { error -> ConnectionTest.Failed(BackupFailure.of(error).messageRes) },
+            ),
+        )
+      }
+    }
+
     fun clearConnectionTest() {
+      pendingTest = null
       state.update { it.copy(connectionTest = ConnectionTest.Idle) }
     }
 

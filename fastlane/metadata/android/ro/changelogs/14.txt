@@ -1,0 +1,2 @@
+• S-a remediat problema serverelor WebDAV din rețeaua locală cu adresă http://, raportate ca inaccesibile. Aplicația avertizează că aceste conexiuni nu sunt criptate.
+• Pe Android 17, Shelfly cere acum permisiunea de a accesa un server WebDAV din rețeaua locală.

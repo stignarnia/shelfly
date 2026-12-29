@@ -1,8 +1,11 @@
 package xyz.stignarnia.uiSettings.sections.backup
 
+import android.Manifest
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
+import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
@@ -13,6 +16,8 @@ import xyz.stignarnia.repository.settings.SettingsWebDavRepository
 import xyz.stignarnia.uiBackup.features.sync.model.SyncDeviceInfo
 import xyz.stignarnia.uiBase.BaseFragment
 import xyz.stignarnia.uiBase.dates.DateFormatProvider
+import xyz.stignarnia.uiBase.utilities.AndroidVersion
+import xyz.stignarnia.uiBase.utilities.events.Event
 import xyz.stignarnia.uiBase.utilities.extensions.capitalizeWords
 import xyz.stignarnia.uiBase.utilities.extensions.gone
 import xyz.stignarnia.uiBase.utilities.extensions.launchAndRepeatStarted
@@ -28,6 +33,7 @@ import xyz.stignarnia.uiSettings.databinding.ViewDeviceNameInputBinding
 import xyz.stignarnia.uiSettings.databinding.ViewRetentionInputBinding
 import xyz.stignarnia.uiSettings.databinding.ViewSyncedDevicesBinding
 import xyz.stignarnia.uiSettings.databinding.ViewWebdavInputBinding
+import xyz.stignarnia.uiSettings.sections.backup.SettingsBackupUiEvent.RequestLocalNetworkAccess
 import java.util.Locale
 import javax.inject.Inject
 
@@ -37,6 +43,7 @@ class SettingsBackupFragment : BaseFragment<SettingsBackupViewModel>(R.layout.fr
     /** Matches the argument declared on settingsFragment in the navigation graph. */
     const val ARG_OPEN_WEB_DAV = "openWebDav"
     private const val DISABLED_ALPHA = 0.5F
+    private const val HTTP_SCHEME = "http://"
   }
 
   override val viewModel by viewModels<SettingsBackupViewModel>()
@@ -44,6 +51,9 @@ class SettingsBackupFragment : BaseFragment<SettingsBackupViewModel>(R.layout.fr
 
   @Inject
   lateinit var dateFormatProvider: DateFormatProvider
+
+  private val localNetworkPermissionLauncher =
+    registerForActivityResult(RequestPermission()) { viewModel.onLocalNetworkAccessAnswered() }
 
   override fun onViewCreated(
     view: View,
@@ -54,6 +64,7 @@ class SettingsBackupFragment : BaseFragment<SettingsBackupViewModel>(R.layout.fr
 
     launchAndRepeatStarted(
       { viewModel.uiState.collect { render(it) } },
+      { viewModel.eventFlow.collect { handleEvent(it) } },
     )
 
     viewModel.refresh()
@@ -90,6 +101,16 @@ class SettingsBackupFragment : BaseFragment<SettingsBackupViewModel>(R.layout.fr
       settingsBackupDevices.onClick {
         if (viewModel.uiState.value.isWebDavConfigured) {
           showDevicesDialog()
+        }
+      }
+    }
+  }
+
+  private fun handleEvent(event: Event<*>) {
+    when (event) {
+      is RequestLocalNetworkAccess -> {
+        if (AndroidVersion.isAtLeastAndroid17) {
+          localNetworkPermissionLauncher.launch(Manifest.permission.ACCESS_LOCAL_NETWORK)
         }
       }
     }
@@ -280,6 +301,10 @@ class SettingsBackupFragment : BaseFragment<SettingsBackupViewModel>(R.layout.fr
     val inputBinding = ViewWebdavInputBinding.inflate(LayoutInflater.from(requireContext()))
 
     with(inputBinding) {
+      webdavUrlInput.doAfterTextChanged { url ->
+        val isUnencrypted = url?.trim()?.startsWith(HTTP_SCHEME, ignoreCase = true) == true
+        webdavUrlInputLayout.helperText = if (isUnencrypted) getString(R.string.textSettingsWebDavHttpWarning) else null
+      }
       webdavUrlInput.setText(state.webDavUrl)
       webdavUsernameInput.setText(state.webDavUsername)
     }

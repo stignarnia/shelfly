@@ -120,6 +120,7 @@
   <string name="textSettingsWebDavDescription">将您的片单备份到您自己控制的服务器上。</string>
   <string name="textSettingsWebDavNotConfigured">未配置</string>
   <string name="textSettingsWebDavDialogMessage">输入用于存储备份文件的文件夹地址以及访问凭据。</string>
+  <string name="textSettingsWebDavHttpWarning">未加密。网络中的其他人可能会读取您的密码和备份。</string>
   <string name="textSettingsWebDavUrlHint">文件夹 URL</string>
   <string name="textSettingsWebDavUsernameHint">用户名</string>
   <string name="textSettingsWebDavPasswordHint">密码</string>

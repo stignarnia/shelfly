@@ -42,6 +42,8 @@
   <string name="textWebDavErrorNotFound">找不到该文件夹且无法创建。请检查 URL。</string>
   <string name="textWebDavErrorTls">无法建立安全连接。服务器证书不受信任。</string>
   <string name="textWebDavErrorUnreachable">无法连接到服务器。请检查地址和网络连接。</string>
+  <string name="textWebDavErrorLocalNetwork">无法连接到本地网络中的服务器。请在 Android 设置中允许 Shelfly 访问附近的设备。</string>
+  <string name="textWebDavErrorInsecure">http:// 仅适用于本地网络中的服务器。请使用 https:// 地址。</string>
   <string name="textWebDavErrorUnexpected">服务器返回了意外响应。</string>
   <string name="textBackupNotificationErrorTitle">备份失败</string>
 

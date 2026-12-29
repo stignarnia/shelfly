@@ -1,5 +1,4 @@
-Shelfly 4.0.12
+Shelfly 4.0.13
 
-• Behoben: Der Haken im Fortschritt hob die vorherige Folge auf und aktualisierte die verbleibenden Folgen nicht. Betroffene Folgen werden repariert.
-• Vollständig gesehene, aus einem Showly-Backup importierte Staffeln werden jetzt als gesehen angezeigt, sodass beendete Serien nicht mehr unter Watching stehen.
-• Beim Markieren einer Folge als gesehen werden jetzt auch frühere ungesehene Folgen angeboten. Immer, Nie oder Fragen in den Einstellungen.
+• Behoben: WebDAV-Server im lokalen Netzwerk mit http://-Adresse wurden als nicht erreichbar gemeldet. Die App warnt, dass diese Verbindungen unverschlüsselt sind.
+• Unter Android 17 fragt Shelfly jetzt nach der Berechtigung, einen WebDAV-Server im lokalen Netzwerk zu erreichen.

@@ -1,5 +1,4 @@
-Shelfly 4.0.12
+Shelfly 4.0.13
 
-• Corrigido o botão do Progresso que desmarcava o episódio anterior e não atualizava os restantes. Os episódios afetados são reparados.
-• Temporadas totalmente vistas importadas de uma cópia do Showly agora aparecem como vistas, e as séries terminadas saem de Assistindo.
-• Ao marcar um episódio como visto, agora é possível marcar também os anteriores não vistos. Escolha Sempre, Nunca ou Perguntar nas Configurações.
+• Corrigido: servidores WebDAV na rede local com endereço http:// apareciam como inacessíveis. A app avisa que essas ligações não são encriptadas.
+• No Android 17, o Shelfly agora pede permissão para aceder a um servidor WebDAV na sua rede local.

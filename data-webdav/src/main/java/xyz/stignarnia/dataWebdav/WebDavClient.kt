@@ -13,6 +13,13 @@ interface WebDavClient {
    */
   suspend fun testConnection(credentials: WebDavCredentials): Result<Unit>
 
+  /**
+   * Whether the server is on the local network while the app lacks the permission to reach it there.
+   *
+   * It is a reason to ask for the permission, not proof that a call would fail: the system does not restrict local addresses reached through a VPN.
+   */
+  suspend fun needsLocalNetworkAccess(credentials: WebDavCredentials): Boolean
+
   suspend fun put(
     credentials: WebDavCredentials,
     fileName: String,

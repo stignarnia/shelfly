@@ -122,6 +122,7 @@
   <string name="textSettingsWebDavDescription">Sauvegardez votre collection sur un serveur que vous contrôlez.</string>
   <string name="textSettingsWebDavNotConfigured">Non configuré</string>
   <string name="textSettingsWebDavDialogMessage">Entrez l\'adresse du dossier de sauvegarde et les identifiants d\'accès.</string>
+  <string name="textSettingsWebDavHttpWarning">Non chiffré. D\'autres personnes sur le réseau pourraient lire votre mot de passe et vos sauvegardes.</string>
   <string name="textSettingsWebDavUrlHint">URL du dossier</string>
   <string name="textSettingsWebDavUsernameHint">Nom d\'utilisateur</string>
   <string name="textSettingsWebDavPasswordHint">Mot de passe</string>

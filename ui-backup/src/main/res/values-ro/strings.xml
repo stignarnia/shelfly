@@ -44,6 +44,8 @@
   <string name="textWebDavErrorNotFound">Folderul nu a fost găsit și nu a putut fi creat. Verificați URL-ul.</string>
   <string name="textWebDavErrorTls">Nu s-a putut stabili o conexiune securizată. Certificatul serverului nu este de încredere.</string>
   <string name="textWebDavErrorUnreachable">Serverul nu a putut fi contactat. Verificați adresa și conexiunea.</string>
+  <string name="textWebDavErrorLocalNetwork">Serverul din rețeaua locală nu a putut fi contactat. Permiteți Shelfly accesul la dispozitivele din apropiere în setările Android.</string>
+  <string name="textWebDavErrorInsecure">http:// funcționează doar pentru serverele din rețeaua locală. Folosiți o adresă https://.</string>
   <string name="textWebDavErrorUnexpected">Serverul a răspuns neașteptat.</string>
   <string name="textBackupNotificationErrorTitle">Copie de rezervă eșuată</string>
 

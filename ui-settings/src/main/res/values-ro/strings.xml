@@ -122,6 +122,7 @@
   <string name="textSettingsWebDavDescription">Creați o copie de rezervă pe un server controlat de dvs.</string>
   <string name="textSettingsWebDavNotConfigured">Neconfigurat</string>
   <string name="textSettingsWebDavDialogMessage">Introduceți adresa folderului pentru copii de rezervă și credențialele de acces.</string>
+  <string name="textSettingsWebDavHttpWarning">Necriptat. Alte persoane din rețea v-ar putea citi parola și copiile de rezervă.</string>
   <string name="textSettingsWebDavUrlHint">URL folder</string>
   <string name="textSettingsWebDavUsernameHint">Nume utilizator</string>
   <string name="textSettingsWebDavPasswordHint">Parolă</string>

@@ -4,6 +4,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import okhttp3.ConnectionSpec
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import xyz.stignarnia.dataRemote.BuildConfig
@@ -59,6 +60,8 @@ object OkHttpModule {
   private fun createBaseOkHttpClient() =
     OkHttpClient
       .Builder()
+      // The manifest permits plain HTTP for self-hosted WebDAV servers, so these clients rule it out for themselves.
+      .connectionSpecs(listOf(ConnectionSpec.MODERN_TLS))
       .writeTimeout(TIMEOUT_DURATION)
       .readTimeout(TIMEOUT_DURATION)
       .callTimeout(TIMEOUT_DURATION)

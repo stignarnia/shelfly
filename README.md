@@ -96,6 +96,8 @@ For a *signed* release build, put a keystore at `app/keystore` and its credentia
 
 Set the server up in Settings → Backup & Restore → WebDAV server: the URL of the folder backups go into, plus credentials. "Test connection" tells you specifically what is wrong — wrong password, folder not found, rejected certificate, unreachable host — rather than just failing. The folder is created for you if the parent allows it.
 
+Plain `http://` addresses work only for servers on a private network (including a VPN such as Tailscale), and the credentials and backups then travel unencrypted. Anything reached over the internet needs `https://`. On Android 17 and later, a server on the local network also needs the permission the app asks for when you test or save it.
+
 Saving a server does not start using it. Pick it under "Backup destination", which appears once a server is configured, then choose a cadence under Export data. Backups are verified by reading them back and parsing them before the timestamp is recorded. "Backups to keep" controls how many are retained at the destination — set it to 0 to keep every one and never delete anything.
 
 Pulling down on the progress list runs a backup immediately.

@@ -125,6 +125,7 @@
   <string name="textSettingsWebDavDescription">انسخ مجموعتك احتياطياً إلى خادم تتحكم فيه.</string>
   <string name="textSettingsWebDavNotConfigured">غير مهيأ</string>
   <string name="textSettingsWebDavDialogMessage">أدخل عنوان المجلد الذي يجب حفظ النسخ الاحتياطية فيه، وبيانات الاعتماد للوصول إليه.</string>
+  <string name="textSettingsWebDavHttpWarning">غير مشفّر. قد يتمكن آخرون على الشبكة من قراءة كلمة المرور والنسخ الاحتياطية.</string>
   <string name="textSettingsWebDavUrlHint">عنوان URL للمجلد</string>
   <string name="textSettingsWebDavUsernameHint">اسم المستخدم</string>
   <string name="textSettingsWebDavPasswordHint">كلمة المرور</string>

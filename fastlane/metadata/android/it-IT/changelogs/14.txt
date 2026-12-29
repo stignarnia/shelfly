@@ -1,0 +1,2 @@
+• Corretti i server WebDAV sulla rete locale con indirizzo http://, segnalati come irraggiungibili. L'app avvisa che queste connessioni non sono crittografate.
+• Su Android 17 Shelfly ora chiede il permesso di raggiungere un server WebDAV sulla rete locale.
