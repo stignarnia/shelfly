@@ -69,7 +69,7 @@ refactor(ui): replace MaterialAlertDialogBuilder with unified ModalView
 
 ## Development & Build Commands
 
-- **Run ktlint**: `./scripts/ktlint.sh` (downloads ktlint if the clone does not have it)
+- **Run ktlint**: `./scripts/ktlint.sh` (downloads ktlint if the clone does not have a recent one)
 - **Run Unit Tests**: `./gradlew testDebugUnitTest` (or a single module: `./gradlew :app:testDebugUnitTest`)\
 - **Build Release APK**: `./gradlew :app:assembleRelease`
 - **Build Debug APK**: `./gradlew :app:assembleDebug`
@@ -113,7 +113,7 @@ The third part is XML well-formedness, which nothing else in the build checks - 
 A missing `xmllint` fails the run rather than skipping, because a check that quietly does nothing is worse than one that is absent.
 It is the one tool that cannot be fetched automatically, being a system package rather than a single release binary, so CI installs `libxml2-utils`.
 
-`ktlint`, `editorconfig-checker` and `shellcheck` are self-contained binaries in the repository root, gitignored, and downloaded by the scripts themselves when the working tree does not have them - see `scripts/lib/tools.sh`.
+`ktlint`, `editorconfig-checker` and `shellcheck` are self-contained binaries in the repository root, gitignored, and downloaded by the scripts themselves when the working tree does not have them or its copies are older than a week - see `scripts/lib/tools.sh`.
 A fresh clone therefore needs no setup and no package manager, and CI runs the same scripts rather than carrying its own copy of the download.
 None of them is pinned: all three track the latest release, so a rule the upstream tool adds is caught the next time anyone runs it rather than whenever someone remembers to bump a version, and a pin in CI cannot drift from what everyone runs locally.
 
