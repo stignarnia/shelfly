@@ -1,5 +1,6 @@
 package xyz.stignarnia.uiProgressMovies.helpers
 
+import xyz.stignarnia.common.extensions.randomOrderComparator
 import xyz.stignarnia.uiModel.SortOrder
 import xyz.stignarnia.uiModel.SortOrder.DATE_ADDED
 import xyz.stignarnia.uiModel.SortOrder.NAME
@@ -12,7 +13,6 @@ import xyz.stignarnia.uiModel.SortType
 import xyz.stignarnia.uiModel.SortType.ASCENDING
 import xyz.stignarnia.uiModel.SortType.DESCENDING
 import xyz.stignarnia.uiProgressMovies.progress.recycler.ProgressMovieListItem
-import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -58,7 +58,7 @@ class ProgressMoviesItemsSorter
         }
 
         RANDOM -> {
-          compareBy { UUID.randomUUID() }
+          randomOrderComparator()
         }
 
         else -> {
@@ -96,7 +96,7 @@ class ProgressMoviesItemsSorter
         }
 
         RANDOM -> {
-          compareBy { UUID.randomUUID() }
+          randomOrderComparator()
         }
 
         else -> {

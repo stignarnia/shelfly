@@ -103,11 +103,19 @@ abstract class BaseFragment<T : ViewModel>(
     }
   }
 
+  /**
+   * Does nothing when [destination] cannot be reached from the current screen.
+   * A second tap that lands after the first has already navigated away would otherwise crash.
+   */
   protected fun navigateTo(
     @IdRes destination: Int,
     bundle: Bundle? = null,
   ) {
-    findNavControl()?.navigate(destination, bundle)
+    val navController = findNavControl() ?: return
+    val currentDestination = navController.currentDestination ?: return
+    val isReachable = currentDestination.getAction(destination) != null || navController.graph.findNode(destination) != null
+    if (!isReachable) return
+    navController.navigate(destination, bundle)
   }
 
   override fun isTipShown(tip: Tip) = (requireActivity() as TipsHost).isTipShown(tip)

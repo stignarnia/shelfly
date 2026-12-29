@@ -1,5 +1,6 @@
 package xyz.stignarnia.uiLists.details.helpers
 
+import xyz.stignarnia.common.extensions.randomOrderComparator
 import xyz.stignarnia.uiLists.details.recycler.ListDetailsItem
 import xyz.stignarnia.uiModel.SortOrder
 import xyz.stignarnia.uiModel.SortOrder.DATE_ADDED
@@ -12,7 +13,6 @@ import xyz.stignarnia.uiModel.SortOrder.USER_RATING
 import xyz.stignarnia.uiModel.SortType
 import xyz.stignarnia.uiModel.SortType.ASCENDING
 import xyz.stignarnia.uiModel.SortType.DESCENDING
-import java.util.UUID
 import javax.inject.Inject
 
 class ListDetailsSorter
@@ -55,7 +55,7 @@ class ListDetailsSorter
         }
 
         RANDOM -> {
-          compareBy { UUID.randomUUID() }
+          randomOrderComparator()
         }
 
         else -> {
@@ -92,7 +92,7 @@ class ListDetailsSorter
         }
 
         RANDOM -> {
-          compareBy { UUID.randomUUID() }
+          randomOrderComparator()
         }
 
         else -> {

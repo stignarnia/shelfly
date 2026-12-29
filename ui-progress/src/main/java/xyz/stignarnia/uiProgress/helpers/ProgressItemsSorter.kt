@@ -1,5 +1,6 @@
 package xyz.stignarnia.uiProgress.helpers
 
+import xyz.stignarnia.common.extensions.randomOrderComparator
 import xyz.stignarnia.common.extensions.toMillis
 import xyz.stignarnia.uiModel.SortOrder
 import xyz.stignarnia.uiModel.SortOrder.EPISODES_LEFT
@@ -14,7 +15,6 @@ import xyz.stignarnia.uiModel.SortType.ASCENDING
 import xyz.stignarnia.uiModel.SortType.DESCENDING
 import xyz.stignarnia.uiProgress.progress.recycler.ProgressListItem
 import java.util.Locale
-import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -59,7 +59,7 @@ class ProgressItemsSorter
         }
 
         RANDOM -> {
-          compareBy { UUID.randomUUID() }
+          randomOrderComparator()
         }
 
         else -> {
@@ -98,7 +98,7 @@ class ProgressItemsSorter
         }
 
         RANDOM -> {
-          compareBy { UUID.randomUUID() }
+          randomOrderComparator()
         }
 
         else -> {

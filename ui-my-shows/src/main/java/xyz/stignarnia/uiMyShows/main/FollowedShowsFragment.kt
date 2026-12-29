@@ -300,6 +300,8 @@ class FollowedShowsFragment :
           resetTranslations()
           requireView().postDelayed(
             {
+              // The screen may have been left in the meantime, and childFragmentManager throws once detached.
+              if (view == null) return@postDelayed
               childFragmentManager.fragments.forEach { (it as? OnScrollResetListener)?.onScrollReset() }
             },
             225L,

@@ -1,5 +1,6 @@
 package xyz.stignarnia.uiMyMovies.mymovies.helpers
 
+import xyz.stignarnia.common.extensions.randomOrderComparator
 import xyz.stignarnia.uiModel.SortOrder
 import xyz.stignarnia.uiModel.SortOrder.DATE_ADDED
 import xyz.stignarnia.uiModel.SortOrder.NAME
@@ -12,7 +13,6 @@ import xyz.stignarnia.uiModel.SortType
 import xyz.stignarnia.uiModel.SortType.ASCENDING
 import xyz.stignarnia.uiModel.SortType.DESCENDING
 import xyz.stignarnia.uiMyMovies.mymovies.recycler.MyMoviesItem
-import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -57,7 +57,7 @@ class MyMoviesSorter
         }
 
         RANDOM -> {
-          compareBy { UUID.randomUUID() }
+          randomOrderComparator()
         }
 
         else -> {
@@ -94,7 +94,7 @@ class MyMoviesSorter
         }
 
         RANDOM -> {
-          compareBy { UUID.randomUUID() }
+          randomOrderComparator()
         }
 
         else -> {

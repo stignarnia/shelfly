@@ -1,5 +1,6 @@
 package xyz.stignarnia.uiMyShows.watchlist.helpers
 
+import xyz.stignarnia.common.extensions.randomOrderComparator
 import xyz.stignarnia.uiModel.SortOrder
 import xyz.stignarnia.uiModel.SortOrder.DATE_ADDED
 import xyz.stignarnia.uiModel.SortOrder.NAME
@@ -11,7 +12,6 @@ import xyz.stignarnia.uiModel.SortType
 import xyz.stignarnia.uiModel.SortType.ASCENDING
 import xyz.stignarnia.uiModel.SortType.DESCENDING
 import xyz.stignarnia.uiMyShows.common.recycler.CollectionListItem
-import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -52,7 +52,7 @@ class WatchlistItemSorter
         }
 
         RANDOM -> {
-          compareBy { UUID.randomUUID() }
+          randomOrderComparator()
         }
 
         else -> {
@@ -87,7 +87,7 @@ class WatchlistItemSorter
         }
 
         RANDOM -> {
-          compareBy { UUID.randomUUID() }
+          randomOrderComparator()
         }
 
         else -> {
