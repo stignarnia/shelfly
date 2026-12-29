@@ -1,4 +1,4 @@
-Shelfly 4.0.13
+Shelfly 4.0.14
 
-• Yerel ağdaki http:// adresli WebDAV sunucularının ulaşılamaz olarak bildirilmesi düzeltildi. Uygulama, bu bağlantıların şifrelenmediği konusunda uyarır.
-• Android 17'de Shelfly artık yerel ağınızdaki bir WebDAV sunucusuna erişmek için izin istiyor.
+• Uzun listeler rastgele sıralanırken oluşan çökme düzeltildi.
+• Sekme değiştirdikten hemen sonra ekrandan çıkınca veya hızlıca iki kez dokununca oluşan çökmeler düzeltildi.

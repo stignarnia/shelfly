@@ -1,4 +1,4 @@
-Shelfly 4.0.13
+Shelfly 4.0.14
 
-• Corretti i server WebDAV sulla rete locale con indirizzo http://, segnalati come irraggiungibili. L'app avvisa che queste connessioni non sono crittografate.
-• Su Android 17 Shelfly ora chiede il permesso di raggiungere un server WebDAV sulla rete locale.
+• Corretto un arresto anomalo ordinando liste lunghe in modo casuale.
+• Corretti arresti anomali uscendo da una schermata subito dopo aver cambiato scheda o toccando due volte velocemente.

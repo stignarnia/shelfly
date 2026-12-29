@@ -1,0 +1,2 @@
+• Correction d'un plantage lors du tri aléatoire de longues listes.
+• Correction de plantages en quittant un écran juste après un changement d'onglet ou en appuyant deux fois rapidement.

@@ -1,0 +1,2 @@
+• Corregido un cierre inesperado al ordenar listas largas de forma aleatoria.
+• Corregidos cierres al salir de una pantalla justo después de cambiar de pestaña o al tocar dos veces rápido.

@@ -1,0 +1,2 @@
+• Korjattu kaatuminen, kun pitkiä listoja lajiteltiin satunnaisesti.
+• Korjattu kaatumiset, kun näytöltä poistuttiin heti välilehden vaihdon jälkeen tai napautettiin nopeasti kahdesti.

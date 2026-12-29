@@ -1,4 +1,4 @@
-Shelfly 4.0.13
+Shelfly 4.0.14
 
-• Korjattu: lähiverkon WebDAV-palvelimet, joilla on http://-osoite, näkyivät tavoittamattomina. Sovellus varoittaa, ettei yhteyttä ole salattu.
-• Android 17:ssä Shelfly pyytää nyt lupaa yhdistää lähiverkossa olevaan WebDAV-palvelimeen.
+• Korjattu kaatuminen, kun pitkiä listoja lajiteltiin satunnaisesti.
+• Korjattu kaatumiset, kun näytöltä poistuttiin heti välilehden vaihdon jälkeen tai napautettiin nopeasti kahdesti.

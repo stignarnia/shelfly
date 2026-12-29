@@ -1,4 +1,4 @@
-Shelfly 4.0.13
+Shelfly 4.0.14
 
-• Behoben: WebDAV-Server im lokalen Netzwerk mit http://-Adresse wurden als nicht erreichbar gemeldet. Die App warnt, dass diese Verbindungen unverschlüsselt sind.
-• Unter Android 17 fragt Shelfly jetzt nach der Berechtigung, einen WebDAV-Server im lokalen Netzwerk zu erreichen.
+• Absturz beim zufälligen Sortieren langer Listen behoben.
+• Abstürze behoben, wenn man einen Bildschirm direkt nach einem Tab-Wechsel verlässt oder schnell doppelt tippt.

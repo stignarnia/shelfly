@@ -1,0 +1,2 @@
+• S-a remediat o blocare la sortarea aleatorie a listelor lungi.
+• S-au remediat blocări la părăsirea unui ecran imediat după schimbarea filei sau la atingerea rapidă de două ori.

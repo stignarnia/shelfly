@@ -1,4 +1,4 @@
-Shelfly 4.0.13
+Shelfly 4.0.14
 
-• Rettet: WebDAV-servere på dit lokale netværk med en http://-adresse blev meldt utilgængelige. Appen advarer om, at forbindelserne ikke er krypterede.
-• På Android 17 beder Shelfly nu om tilladelse til at nå en WebDAV-server på dit lokale netværk.
+• Rettet et nedbrud ved tilfældig sortering af lange lister.
+• Rettet nedbrud, når man forlader en skærm lige efter et faneskift, eller trykker hurtigt to gange.

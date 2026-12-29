@@ -1,0 +1,2 @@
+• Naprawiono awarię podczas losowego sortowania długich list.
+• Naprawiono awarie przy opuszczaniu ekranu tuż po zmianie karty lub przy szybkim podwójnym dotknięciu.

@@ -1,0 +1,2 @@
+• Absturz beim zufälligen Sortieren langer Listen behoben.
+• Abstürze behoben, wenn man einen Bildschirm direkt nach einem Tab-Wechsel verlässt oder schnell doppelt tippt.

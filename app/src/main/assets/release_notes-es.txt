@@ -1,4 +1,4 @@
-Shelfly 4.0.13
+Shelfly 4.0.14
 
-• Corregido: los servidores WebDAV de la red local con dirección http:// aparecían como inaccesibles. La app avisa de que esas conexiones no están cifradas.
-• En Android 17, Shelfly ahora pide permiso para acceder a un servidor WebDAV en tu red local.
+• Corregido un cierre inesperado al ordenar listas largas de forma aleatoria.
+• Corregidos cierres al salir de una pantalla justo después de cambiar de pestaña o al tocar dos veces rápido.
