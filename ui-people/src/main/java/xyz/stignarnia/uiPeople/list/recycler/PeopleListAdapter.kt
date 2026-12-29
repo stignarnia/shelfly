@@ -51,7 +51,7 @@ class PeopleListAdapter(
   override fun onBindViewHolder(
     holder: RecyclerView.ViewHolder,
     position: Int,
-  ) = when (val item = asyncDiffer.currentList[position]) {
+  ) = when (val item: PeopleListItem = asyncDiffer.currentList[position]) {
     is PeopleListItem.HeaderItem -> (holder.itemView as PeopleListHeaderView).bind(item)
     is PeopleListItem.PersonItem -> (holder.itemView as PeopleListItemView).bind(item)
   }

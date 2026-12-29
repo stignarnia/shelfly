@@ -97,7 +97,7 @@ class PersonDetailsAdapter(
   override fun onBindViewHolder(
     holder: RecyclerView.ViewHolder,
     position: Int,
-  ) = when (val item = asyncDiffer.currentList[position]) {
+  ) = when (val item: PersonDetailsItem = asyncDiffer.currentList[position]) {
     is PersonDetailsItem.MainInfo -> (holder.itemView as PersonDetailsInfoView).bind(item)
     is PersonDetailsItem.MainBio -> (holder.itemView as PersonDetailsBioView).bind(item)
     is PersonDetailsItem.CreditsHeader -> (holder.itemView as PersonDetailsHeaderView).bind(item)

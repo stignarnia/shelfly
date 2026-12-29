@@ -65,7 +65,7 @@ internal class HistoryAdapter(
     holder: RecyclerView.ViewHolder,
     position: Int,
   ) {
-    when (val item = asyncDiffer.currentList[position]) {
+    when (val item: HistoryListItem = asyncDiffer.currentList[position]) {
       is Header -> (holder.itemView as HistoryHeaderView).bind(item, position)
       is Episode -> (holder.itemView as HistoryItemView).bind(item)
       is Filters -> (holder.itemView as HistoryFiltersView).bind(item)

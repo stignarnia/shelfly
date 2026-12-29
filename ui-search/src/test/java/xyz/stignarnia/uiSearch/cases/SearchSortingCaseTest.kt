@@ -120,7 +120,7 @@ class SearchSortingCaseTest : BaseMockTest() {
     runTest {
       val options = SearchOptions(sortOrder = SortOrder.RECENTLY_WATCHED)
       assertThrows(IllegalStateException::class.java) {
-        testList.sortedWith(SUT.sort(options))
+        val _ = testList.sortedWith(SUT.sort(options))
       }
     }
 }

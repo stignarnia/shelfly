@@ -66,7 +66,7 @@ class MovieDetailsCollectionAdapter(
   override fun onBindViewHolder(
     holder: RecyclerView.ViewHolder,
     position: Int,
-  ) = when (val item = asyncDiffer.currentList[position]) {
+  ) = when (val item: MovieDetailsCollectionItem = asyncDiffer.currentList[position]) {
     is HeaderItem -> (holder.itemView as MovieDetailsCollectionHeaderView).bind(item)
     is MovieItem -> (holder.itemView as MovieDetailsCollectionItemView).bind(item)
     is LoadingItem -> Unit

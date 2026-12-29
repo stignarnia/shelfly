@@ -44,7 +44,7 @@ internal class LocalFolderBackupDestination(
         ) ?: throw IllegalStateException("Could not create $fileName in the backup folder.")
 
       createdUris[fileName] = fileUri
-      writeBackupJsonToFileUseCase(context, fileUri, content).getOrThrow()
+      val _ = writeBackupJsonToFileUseCase(context, fileUri, content).getOrThrow()
     }
 
   override suspend fun read(fileName: String): Result<String> =

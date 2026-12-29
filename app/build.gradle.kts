@@ -301,6 +301,8 @@ dependencies {
 
   implementation(libs.hilt.android)
   ksp(libs.hilt.compiler)
+  // Hilt reads Kotlin metadata through this library and rejects classes newer than the version it ships with, so it is held at the Kotlin version instead.
+  ksp(libs.kotlin.metadata)
   implementation(libs.hilt.work)
   ksp(libs.hilt.work.compiler)
 

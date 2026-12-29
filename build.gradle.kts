@@ -28,6 +28,10 @@ val compileSdkVersion =
   libs.versions.compileSdk
     .get()
     .toInt()
+val compileSdkMinorVersion =
+  libs.versions.compileSdkMinor
+    .get()
+    .toInt()
 val buildToolsRelease = libs.versions.buildTools.get()
 val jvmTargetVersion =
   libs.versions.jvmTarget
@@ -39,7 +43,9 @@ subprojects {
   // AGP's built-in Kotlin support creates the kotlin extension itself, so this hooks com.android.base rather than org.jetbrains.kotlin.android - the latter is never applied and a block keyed on it never runs.
   plugins.withId("com.android.base") {
     extensions.configure<CommonExtension>("android") {
-      compileSdk = compileSdkVersion
+      compileSdk {
+        version = release(compileSdkVersion) { minorApiLevel = compileSdkMinorVersion }
+      }
       buildToolsVersion = buildToolsRelease
 
       // Set through the property rather than a lint {} block: CommonExtension carries no type arguments here, so the Action overload does not resolve.

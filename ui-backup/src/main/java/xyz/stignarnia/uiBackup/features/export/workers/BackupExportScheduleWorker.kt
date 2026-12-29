@@ -315,7 +315,7 @@ class BackupExportScheduleWorker
       report(BackupSyncStage.SNAPSHOT_WRITTEN)
 
       val writtenJson = destination.read(fileName).getOrThrow()
-      createBackupSchemeFromJsonUseCase(writtenJson).getOrThrow()
+      val _ = createBackupSchemeFromJsonUseCase(writtenJson).getOrThrow()
       report(BackupSyncStage.SNAPSHOT_VERIFIED)
 
       miscPreferences.edit { putLong(KEY_LAST_LAST_BACKUP_EXPORT_TIMESTAMP, nowUtcMillis()) }

@@ -53,7 +53,7 @@ class CalendarFutureGrouper
             itemsMap[R.string.textNextWeek]?.add(item)
           }
 
-          itemDays?.month == nowDays.month && itemDays.year == nowDays.year -> {
+          itemDays?.month == nowDays.month && itemDays?.year == nowDays.year -> {
             itemsMap[R.string.textThisMonth]?.add(item)
           }
 

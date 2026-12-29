@@ -60,7 +60,7 @@ class CalendarMoviesAdapter(
     holder: RecyclerView.ViewHolder,
     position: Int,
   ) {
-    when (val item = asyncDiffer.currentList[position]) {
+    when (val item: CalendarMovieListItem = asyncDiffer.currentList[position]) {
       is CalendarMovieListItem.MovieItem -> (holder.itemView as CalendarMoviesItemView).bind(item)
       is CalendarMovieListItem.Header -> (holder.itemView as CalendarMoviesHeaderView).bind(item, position)
       is CalendarMovieListItem.Filters -> (holder.itemView as CalendarMoviesFiltersView).bind(item)

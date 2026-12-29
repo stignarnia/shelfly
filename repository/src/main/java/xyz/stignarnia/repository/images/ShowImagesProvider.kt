@@ -94,11 +94,9 @@ class ShowImagesProvider
             if (seasons.isNotEmpty()) {
               val episode = seasons[0].episodes?.firstOrNull()
               episode?.let { ep ->
-                runCatching {
-                  val backupImage = remoteSource.tmdb.fetchEpisodeImage(tmdbId.id, ep.season, ep.number)
-                  backupImage?.let {
-                    typeImages = listOf(TmdbImage(it.file_path, 0F, 0, "en"))
-                  }
+                val backupImage = runCatching { remoteSource.tmdb.fetchEpisodeImage(tmdbId.id, ep.season, ep.number) }.getOrNull()
+                backupImage?.let {
+                  typeImages = listOf(TmdbImage(it.file_path, 0F, 0, "en"))
                 }
               }
             }

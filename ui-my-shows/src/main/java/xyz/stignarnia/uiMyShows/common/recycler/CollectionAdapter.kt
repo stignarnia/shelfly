@@ -79,7 +79,7 @@ class CollectionAdapter(
     holder: RecyclerView.ViewHolder,
     position: Int,
   ) {
-    when (val item = asyncDiffer.currentList[position]) {
+    when (val item: CollectionListItem = asyncDiffer.currentList[position]) {
       is FiltersItem -> {
         (holder.itemView as CollectionShowFiltersView).bind(item, listViewMode)
       }
