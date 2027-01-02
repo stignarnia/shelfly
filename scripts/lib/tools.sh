@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fetch the linters that are not Gradle plugins.
+# Fetch the linters that are not Gradle plugins, and the tinydroid runtime.
 #
 # They live in the repository root and are gitignored, so a fresh clone has none of them and a working tree never carries a binary.
 # Nothing is installed system-wide: no package manager, no sudo, no PATH changes.
@@ -14,6 +14,7 @@
 #   source "$(dirname "${BASH_SOURCE[0]}")/lib/tools.sh"
 #   ensure_ktlint
 #   ensure_editorconfig_checker
+#   ensure_tinydroid
 
 readonly TOOL_MAX_AGE_DAYS=7
 
@@ -115,4 +116,61 @@ ensure_ktlint() {
   chmod a+x ktlint.tmp
   mv ktlint.tmp ktlint
   echo "ktlint ready" >&2
+}
+
+# Tinydroid is a folder rather than a single binary, and storage/ inside it holds the installed apps and their data, so a refresh replaces everything except that.
+ensure_tinydroid() {
+  tool_is_fresh .tinydroid/tinydroid && return 0
+
+  if [ "$(uname -s)-$(uname -m)" != "Linux-x86_64" ]; then
+    echo "error: tinydroid is only fetched for Linux x86_64, not $(uname -s) $(uname -m)" >&2
+    return 1
+  fi
+
+  echo "tinydroid missing or older than $TOOL_MAX_AGE_DAYS days, fetching the latest release..." >&2
+  rm -rf tinydroid.tmp
+  mkdir tinydroid.tmp
+  if ! fetch_tinydroid tinydroid.tmp; then
+    rm -rf tinydroid.tmp
+    tool_fall_back .tinydroid/tinydroid
+    return
+  fi
+
+  mkdir -p .tinydroid
+  local entry name
+  for entry in tinydroid.tmp/unpacked/*; do
+    name="$(basename "$entry")"
+    [ "$name" = storage ] && continue
+    rm -rf ".tinydroid/$name"
+    mv "$entry" ".tinydroid/$name"
+  done
+  rm -rf tinydroid.tmp
+  # tar restores the release date, which would make every copy look stale.
+  touch .tinydroid/tinydroid
+  echo "tinydroid ready" >&2
+}
+
+# Download the latest release into the given folder, verify it and unpack it to unpacked/.
+fetch_tinydroid() {
+  local releases=https://github.com/zhinea/tinydroid/releases latest tag asset
+  # The asset name carries the version, so the tag is read from where releases/latest redirects to.
+  latest="$(curl -sSf -o /dev/null -w '%{redirect_url}' "$releases/latest")" || return 1
+  tag="${latest##*/}"
+  asset="tinydroid-$tag-linux-x86_64.tar.xz"
+  curl -sSLf -o "$1/$asset" "$releases/download/$tag/$asset" || return 1
+  curl -sSLf -o "$1/SHA256SUMS" "$releases/download/$tag/SHA256SUMS" || return 1
+  (cd "$1" && grep -F "  $asset" SHA256SUMS | sha256sum -c --quiet -) || return 1
+  mkdir "$1/unpacked"
+  tar xJf "$1/$asset" -C "$1/unpacked" --strip-components=1 || return 1
+  center_tinydroid_screen "$1/unpacked/tinydroid"
+}
+
+# Up to 0.11.5 the row of buttons is wider than a phone-shaped screen, which leaves the screen stuck to the left of an empty frame.
+# The page is compiled into the binary, so each replacement is padded to the length of what it replaces.
+# Later releases center the screen themselves, and there neither pattern matches.
+center_tinydroid_screen() {
+  LC_ALL=C sed -i \
+    -e 's/outline:0;background:#0b2a6f}/outline:0;margin:0 auto}     /' \
+    -e 's/font:inherit;cursor:pointer}/font:11px arial;padding:0}  /' \
+    "$1"
 }

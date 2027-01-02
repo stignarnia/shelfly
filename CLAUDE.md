@@ -169,6 +169,7 @@ It does not guard against test sources failing to *compile*, which is a Kotlin e
 ```
 
 Requires a connected device or emulator.
+`./scripts/tinydroid.sh` in another terminal is enough for a quick run, but use a real device before a release, since its SQLite is not the one a phone ships.
 `data-local`'s `androidTest` source set is the only real-database coverage in the repo, and nothing in `check` or CI compiles it - it silently rots.
 
 `MigrationsTest` is the part to care about.
@@ -271,6 +272,12 @@ There are no UI or integration tests in the repo, so runtime behaviour is only e
 
 `logcat.sh` follows the app's own process, so a crash or a swallowed exception is visible without grepping the whole buffer - the app has to be running before it starts.\
 Debug builds stamp epoch seconds into `versionName` (`4.0.6-debug-<stamp>`) so the installed build can be told apart from the previous one.
+
+Without a phone at hand, `./scripts/tinydroid.sh` builds the debug app and runs it in [tinydroid](https://github.com/zhinea/tinydroid), with the screen at `http://localhost:8931`.
+It downloads the runtime into the gitignored `.tinydroid/` the same way the linters are fetched, and runs on Linux x86_64 only.
+It is Android 11 with no Google services and no background work, so it says nothing about newer API levels, widgets or sync while the app is closed.
+It refuses to start in virtual machines and containers, so it cannot run in CI.
+Its license is free for personal use and solo developers, and companies need a paid one.
 
 ### Warnings: two separate systems
 

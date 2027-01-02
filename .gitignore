@@ -11,6 +11,7 @@
 /ktlint
 /editorconfig-checker
 /shellcheck
+/.tinydroid/
 /*.tmp
 /app/keystore.properties
 /app/keystore
