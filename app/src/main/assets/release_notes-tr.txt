@@ -2,3 +2,4 @@ Shelfly 4.0.14
 
 • Uzun listeler rastgele sıralanırken oluşan çökme düzeltildi.
 • Sekme değiştirdikten hemen sonra ekrandan çıkınca veya hızlıca iki kez dokununca oluşan çökmeler düzeltildi.
+• Uygulama bağlantı olmadan birçok kez açıldıktan sonra oluşabilen çökme düzeltildi.

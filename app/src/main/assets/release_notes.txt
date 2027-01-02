@@ -2,3 +2,4 @@ Shelfly 4.0.14
 
 • Fixed a crash when sorting long lists in random order.
 • Fixed crashes when leaving a screen right after switching tabs, or when tapping twice quickly.
+• Fixed a possible crash after opening the app many times without a connection.

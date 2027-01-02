@@ -15,7 +15,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import timber.log.Timber
-import xyz.stignarnia.uiBase.utilities.AndroidVersion
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -45,10 +44,9 @@ class NetworkStatusProvider
           .removeCapability(NET_CAPABILITY_NOT_VPN)
           .build()
 
+      // The callback only reports networks that exist, so a connection lost while stopped has to be noticed here.
+      _status.update { hasActiveNetwork() }
       connectivityManager.registerNetworkCallback(networkRequest, networkCallback)
-      if (AndroidVersion.isAtLeastAndroid8) {
-        connectivityManager.requestNetwork(networkRequest, networkCallback, 1000)
-      }
 
       Timber.d("Registering network observer.")
     }
@@ -59,6 +57,11 @@ class NetworkStatusProvider
       Timber.d("Unregistered network observer.")
       super.onStop(owner)
     }
+
+    private fun hasActiveNetwork() =
+      connectivityManager
+        .getNetworkCapabilities(connectivityManager.activeNetwork)
+        ?.hasCapability(NET_CAPABILITY_INTERNET) == true
 
     private val networkCallback =
       object : NetworkCallbackAdapter() {
@@ -74,11 +77,6 @@ class NetworkStatusProvider
             _status.update { false }
           }
           Timber.d("Network lost: $network. Available networks: ${availableNetworksIds.size}")
-        }
-
-        override fun onUnavailable() {
-          _status.update { false }
-          Timber.d("Network unavailable")
         }
       }
   }

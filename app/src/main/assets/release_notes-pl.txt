@@ -2,3 +2,4 @@ Shelfly 4.0.14
 
 • Naprawiono awarię podczas losowego sortowania długich list.
 • Naprawiono awarie przy opuszczaniu ekranu tuż po zmianie karty lub przy szybkim podwójnym dotknięciu.
+• Naprawiono możliwą awarię po wielokrotnym otwarciu aplikacji bez połączenia.

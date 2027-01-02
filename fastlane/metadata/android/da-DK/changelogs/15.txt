@@ -1,2 +1,3 @@
 • Rettet et nedbrud ved tilfældig sortering af lange lister.
 • Rettet nedbrud, når man forlader en skærm lige efter et faneskift, eller trykker hurtigt to gange.
+• Rettet et muligt nedbrud, når appen var åbnet mange gange uden forbindelse.

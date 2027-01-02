@@ -1,2 +1,3 @@
 • Corretto un arresto anomalo ordinando liste lunghe in modo casuale.
 • Corretti arresti anomali uscendo da una schermata subito dopo aver cambiato scheda o toccando due volte velocemente.
+• Corretto un possibile arresto anomalo dopo aver aperto l'app molte volte senza connessione.

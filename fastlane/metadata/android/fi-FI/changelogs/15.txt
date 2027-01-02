@@ -1,2 +1,3 @@
 • Korjattu kaatuminen, kun pitkiä listoja lajiteltiin satunnaisesti.
 • Korjattu kaatumiset, kun näytöltä poistuttiin heti välilehden vaihdon jälkeen tai napautettiin nopeasti kahdesti.
+• Korjattu mahdollinen kaatuminen, kun sovellus oli avattu monta kertaa ilman yhteyttä.

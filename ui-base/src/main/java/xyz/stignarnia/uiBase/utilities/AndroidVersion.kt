@@ -14,7 +14,7 @@ import androidx.annotation.ChecksSdkIntAtLeast
  * @RequiresApi still has a place, but on declarations that genuinely require a version and push that requirement onto their callers.
  */
 object AndroidVersion {
-  /** API 26. Notification channels, adaptive icons, the timeout overload of requestNetwork. */
+  /** API 26. Notification channels and adaptive icons. */
   @get:ChecksSdkIntAtLeast(api = Build.VERSION_CODES.O)
   val isAtLeastAndroid8: Boolean
     get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O

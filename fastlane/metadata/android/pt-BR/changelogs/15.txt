@@ -1,2 +1,3 @@
 • Corrigida uma falha ao ordenar listas longas de forma aleatória.
 • Corrigidas falhas ao sair de um ecrã logo após mudar de separador ou ao tocar duas vezes rapidamente.
+• Corrigida uma possível falha após abrir a aplicação muitas vezes sem ligação.
