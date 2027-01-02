@@ -274,7 +274,10 @@ There are no UI or integration tests in the repo, so runtime behaviour is only e
 Debug builds stamp epoch seconds into `versionName` (`4.0.6-debug-<stamp>`) so the installed build can be told apart from the previous one.
 
 Without a phone at hand, `./scripts/tinydroid.sh` builds the debug app and runs it in [tinydroid](https://github.com/zhinea/tinydroid), with the screen at `http://localhost:8931`.
-It downloads the runtime into the gitignored `.tinydroid/` the same way the linters are fetched, and runs on Linux x86_64 only.
+The runtime, the installed apps and their data live in `~/.local/share/tinydroid/`, outside the repository so that other projects can share them.
+Only the settings at the top of the script are specific to this app, and other projects may carry the same script.
+After changing the rest of it, make the same change elsewhere if the user says so.
+It is downloaded there when missing or older than a week, and runs on Linux x86_64 only.
 It is Android 11 with no Google services and no background work, so it says nothing about newer API levels, widgets or sync while the app is closed.
 It refuses to start in virtual machines and containers, so it cannot run in CI.
 Its license is free for personal use and solo developers, and companies need a paid one.
